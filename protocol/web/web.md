@@ -1312,15 +1312,26 @@ the box MUST NOT name an agent of a flow, a role or the budget.
 
 **3.8.8** An agent MUST be set up a part at a time, as Section 4 of [CONCEPTS] specifies: a harness
 installed here that can fill the role; the account it runs as, this machine's own or one made, with
-a way to make one; a model known runnable as that account, asking the harness where none is known
+a way to make one, but in the panel of Section 3.8.24 (Section 3.8.8.1); a model known runnable as that account, asking the harness where none is known
 yet and accepting a typed model where it cannot say; and an effort that model takes.
 
-**3.8.8.1** Each agent role MUST be one row of the panel, a row a role whatever the number of roles
-the flow has: the role's name at its left, saying `Optional` where the flow does not require it,
-and beside it the chip of Section 3.8.19, which MUST offer only the harnesses installed here that
-can fill that role and whose menu MUST open under the chip, aligned with its left edge where the
-window has the room and inside the window where it has not. Where no
-harness installed here can fill the role the menu MUST say so.
+**3.8.8.1** Each agent role MUST be one block of the panel, a block a role whatever the number of
+roles the flow has: the role's name, saying `Optional` where the flow does not require it; under
+it, in words and without a control being pressed, what the flow holds the role to -- the harness it
+requires, its permission and its skills, where it has any; and under that the role's nous, picked
+in the panel itself and not from a menu or a popup, as three fields in this order: `Harness`,
+`Model` and `Effort`. The panel MUST NOT offer the account a role runs as: it MUST be the account
+the role is set up with, else the one last picked of the harness picked in this browser, else
+the harness's own account on this machine. `Harness` MUST list, first and under the heading `Virtual`, every
+virtual nous of the daemon, where there is any, and then, under the heading `Concrete` where a
+virtual nous is listed, only the harnesses installed here that can fill that role; a virtual nous
+picked MUST hide the two other fields. Each other field MUST offer only what the fields before it
+allow, as the levels of Section 3.8.19.1 do: `Model`, the models known runnable as that account, two that would read alike each
+saying who routes it, and `Other…`, which takes a typed model, with a button beside the fields
+that asks the harness for its models again; and `Effort`, the efforts the model picked takes and
+`Default`. Picking a harness MUST start from the account, the model and the effort last picked of
+that harness in this browser, where it still has them. Where no harness installed here can fill
+the role, the block MUST say so.
 
 **3.8.9** An environment MUST be set up a part at a time, as Section 7 of [DAEMON] specifies: its
 backend, a runtime of that backend saved or made there, and its directory, completed as it is typed
@@ -1384,9 +1395,9 @@ address names (`agent` of `/new/chat{?workspace,scratch,agent,flow,resume}` in
 [`routes.yaml`](routes.yaml)), as `-a` spells it; where the address names none, on the agent the
 workspace's settings name for a chat.
 
-**3.8.19.1** Wherever the page has a nous picked -- a new chat's agent, each role of a flow on the
-start form (Section 3.8.8.1), Ai-chan's nous (Section 3.16.3), and the nous a node of a virtual nous names
-(Section 3.11.2.6) -- it MUST be picked from this one menu, which MUST NOT list every nous in one list.
+**3.8.19.1** Wherever the page has a nous picked but in the panel of Section 3.8.24 -- a new chat's
+agent, Ai-chan's nous (Section 3.16.3), and the nous a node of a virtual nous names (Section
+3.11.2.6) -- it MUST be picked from this one menu, which MUST NOT list every nous in one list.
 The menu MUST hold, first and under the heading `Virtual`, every virtual nous of the daemon, each
 one row by its name, where there is any; and then, under the heading `Concrete` where a virtual
 nous is listed, one row for each of four levels in this order -- `Harness`, `Account`, `Model`,

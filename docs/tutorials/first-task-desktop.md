@@ -116,7 +116,7 @@ In `rlar`, an actor works on the task until a fresh reviewer marks it done. See 
 An epic is one recorded run of a flow.
 
 1. Click **New session** in the sidebar. **Folder** is `shop`; click the **Flow** picker and pick `rlar`. The **Flow setup** panel opens.
-2. In the panel, under **Agents**, the `actor` and `reviewer` roles already have agents assigned. Click an agent to change it.
+2. In the panel, under **Agents**, the `actor` and `reviewer` roles already have agents assigned. Change one in its **Harness**, **Model** and **Effort** fields.
 3. Under **Budget**, type `10` in **Time, min**. Every epic requires at least one limit; you can also set **Cost, $** and **Output tokens**.
 4. Type the task at the bottom and press <kbd>enter</kbd>:
 

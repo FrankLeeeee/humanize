@@ -99,7 +99,7 @@ hmz exec -f @local/guarded -a coder=claude/claude-haiku-4-5 \
 
 *The coder's write to `vendor/` is refused. The reviewer finds `house-style` in its skills folder.*
 
-The person who runs the flow picks the agent for each role, but cannot change the role's permissions or skills. Point at a role's name in the **Flow setup** panel to see its grants.
+The person who runs the flow picks the agent for each role, but cannot change the role's permissions or skills. The **Flow setup** panel shows its grants under the role's name.
 
 ![The Flow setup panel for @local/guarded: pointing at the reviewer role shows read-only, goes online, skills: house-style](/shots/builder-skills-role.svg)
 

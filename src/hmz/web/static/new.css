@@ -359,6 +359,56 @@
   margin: 0;
 }
 
+/* An agent role is a block of its own: its name, what it is held to, and its nous a part a field
+   under them, as wide as the panel lets them be -- two fields a line in the panel. A line
+   between every two roles. */
+.setup-roles {
+  display: grid;
+}
+
+.setup-role-block {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-12) 0;
+}
+
+.setup-role-block:first-child {
+  padding-top: var(--space-4);
+}
+
+.setup-role-block + .setup-role-block {
+  border-top: var(--border);
+}
+
+.setup-role-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  min-width: 0;
+  font: 600 var(--text-md) / 20px var(--sans);
+}
+
+.setup-role-head .dim {
+  flex: none;
+  font-weight: 400;
+  font-size: var(--text-sm);
+}
+
+.setup-role-about {
+  margin: 0;
+  font: var(--text-sm) / 16px var(--sans);
+  color: var(--ink-3);
+}
+
+.setup-role-block > .picker {
+  margin-top: var(--space-4);
+}
+
+.setup-role-block .picker > .hint:empty,
+.setup-role-block .picker > [hidden] {
+  display: none;
+}
+
 /* An environment role is picked a part at a time, each part under its own name: the role's
    name stands by the fields, not by what names them. */
 .setup-row > .picker {

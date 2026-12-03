@@ -54,11 +54,11 @@ Each use node runs the turn on one nous. An edge routes the turn when its node f
 The `rlar` flow has two roles: `actor` does the work and `reviewer` checks it.
 
 1. Click **New session** and choose the flow `rlar` from the **Flow** picker.
-2. In the **Flow setup** panel, under **Agents**, click the chip of `actor`. Under **Virtual**, pick `careful`.
+2. In the **Flow setup** panel, under **Agents**, open the **Harness** field of `actor` and pick `careful` under **Virtual**.
 
-![The chip menu of the actor role: careful is listed under Virtual, above Harness, Model and Effort](/shots/tutorials-two-agents-with-fallback-pick.svg)
+![The Harness field of the actor role: careful is listed under Virtual, above the harnesses under Concrete](/shots/tutorials-two-agents-with-fallback-pick.svg)
 
-3. Click the chip of `reviewer`. Pick Claude Code, a cheaper model, and the **Effort** High.
+3. In the fields of `reviewer`, pick Claude Code as **Harness**, a cheaper **Model**, and High as **Effort**.
 4. Under **Budget**, type `5` in **Cost, $**.
 5. Type the task and press <kbd>enter</kbd>.
 

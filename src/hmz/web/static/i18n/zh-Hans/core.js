@@ -140,8 +140,7 @@ export default {
   'Folders': '文件夹',
   'Opening…': '正在打开…',
   // pickers.js: the agent and the environment of a role, picked a step at a time.
-  'CLI for {role}': '{role} 的运行框架',
-  'Account for {role}': '{role} 的账户',
+  'Harness for {role}': '{role} 的运行框架',
   'Model for {role}': '{role} 的模型',
   'Effort for {role}': '{role} 的推理强度',
   'Model': '模型',

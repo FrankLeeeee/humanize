@@ -1,6 +1,6 @@
 // What a flow picked on the start form is set up with, as its panel `Flow setup` holds it: an
-// environment for each environment role, an agent for each role -- a row a role, its nous
-// picked from a chip -- its params, its budget, where it is backed up and whether its flow and its
+// environment for each environment role, an agent for each role -- a block a role, its nous
+// picked a part at a time from fields in sight -- its params, its budget, where it is backed up and whether its flow and its
 // environment are profiled, set up as the workspace last started that flow, or as the epic picked
 // up was, the way `/flow` in the terminal interface sets one up. All of it is in sight at once:
 // nothing in the panel shows or hides a part of it (Sections 3.8.6 to 3.8.14 and 3.8.24 of
@@ -10,8 +10,7 @@ import { h, permitted, secondsOf } from '../dom.js'
 import { t } from '../i18n.js'
 import { harnessName } from '../names.js'
 import { paramsForm } from '../asking/form.js'
-import { modelChip } from '../chips/model.js'
-import { envPicker } from '../pickers.js'
+import { agentPicker, envPicker, virtualNous } from '../pickers.js'
 
 /**
  * The set-up of one flow, as the panel draws it.
@@ -47,15 +46,16 @@ export function flowSetup(flow, { ran, kept: remembered, backends, runtimes, bac
   const envs = flow.envs.filter((one) => !one.auto)
   const pickers = {}
   const places = {}
-  // A role a row: its name, and the nous that fills it on a chip whose menu opens under it.
+  // A role a block: its name, what it is held to -- its harness, what it may touch, its skills --
+  // and the nous that fills it, a part a field, all in sight: no menu opens to pick it.
   const roles = agents.map((role) => {
-    pickers[role.name] = modelChip({ name: role.name, clis: role.clis }, (kept.agents || {})[role.name] || '', () => changed(), { up: false, align: 'start' })
-    // Its name whole, and what the role is held to -- its harness, what it may touch, its skills -- where its name is pointed at.
-    const about = [role.name, role.harness ? harnessName(role.harness) : '', permitted(role.permission), role.skills.length ? t('skills: {names}', { names: role.skills.join(', ') }) : ''].filter(Boolean).join(' · ')
+    pickers[role.name] = agentPicker({ name: role.name, clis: role.clis }, (kept.agents || {})[role.name] || '', () => changed(), { virtual: virtualNous })
+    const about = [role.harness ? harnessName(role.harness) : '', permitted(role.permission), role.skills.length ? t('skills: {names}', { names: role.skills.join(', ') }) : ''].filter(Boolean).join(' · ')
     return h(
       'div',
-      { class: 'setup-row', 'data-hmz': 'role-row', 'data-role': role.name },
-      h('span', { class: 'setup-name', 'data-tip': about }, h('span', { class: 'setup-role' }, role.name), role.required ? null : h('span', { class: 'dim' }, t('Optional'))),
+      { class: 'setup-role-block', 'data-hmz': 'role-row', 'data-role': role.name },
+      h('div', { class: 'setup-role-head' }, h('span', { class: 'setup-role', title: role.name }, role.name), role.required ? null : h('span', { class: 'dim' }, t('Optional'))),
+      about ? h('p', { class: 'setup-role-about', 'data-hmz': 'role-about' }, about) : null,
       pickers[role.name].node,
     )
   })
@@ -94,7 +94,7 @@ export function flowSetup(flow, { ran, kept: remembered, backends, runtimes, bac
     return gather()
   }
   const parts = [
-    roles.length ? h('section', { class: 'option-group', 'data-hmz': 'setup-agents' }, h('h3', {}, t('Agents')), h('div', { class: 'setup-rows' }, roles)) : null,
+    roles.length ? h('section', { class: 'option-group', 'data-hmz': 'setup-agents' }, h('h3', {}, t('Agents')), h('div', { class: 'setup-roles' }, roles)) : null,
     params.fields.length ? h('section', { class: 'option-group' }, h('h3', {}, t('Parameters')), h('div', { class: 'grid' }, params.fields)) : null,
     h('section', { class: 'option-group' }, h('h3', {}, t('Budget')), budget.fields, h('span', { class: 'hint' }, t('At least one limit.'))),
     targets.length ? h('section', { class: 'option-group', 'data-hmz': 'backup' }, h('h3', {}, t('Backup')), h('div', { class: 'row' }, targets)) : null,

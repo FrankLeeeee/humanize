@@ -144,7 +144,7 @@ Open Humanize Desktop, or run `hmz web` in your project folder to open the same 
 1. Click **New session** in the sidebar.
 2. Check that the **Folder** picker under the message box is your project.
 3. Open the **Flow** picker beside it and pick `@local/polish` under `local`. The **Flow setup** panel opens.
-4. In the panel, under **Agents**, check the coding agent chosen for `coder`, or open its menu to pick another. Under **Parameters**, set `rounds` to 3.
+4. In the panel, under **Agents**, check the harness and model chosen for `coder`, or pick others in its fields. Under **Parameters**, set `rounds` to 3.
 5. Under **Budget**, type 10 in **Time, min**.
 6. Type the task in the box at the bottom and press <kbd>enter</kbd>.
 

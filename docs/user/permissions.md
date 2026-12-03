@@ -74,7 +74,7 @@ class Reviewer(Agent):
 - **Path rules.** `allow(path)` grants read and write access to a path and everything under it. `read_only(path)` grants read access. `deny(path)` blocks all access. Paths must start with `.` (the working folder), `~` (your home directory) or `/`. The last matching rule wins.
 - **`network=False`.** The agent can reach only its model and sign-in hosts. Its built-in web search is also disabled when the CLI supports it.
 
-In the app, point at a role's name in the **Flow setup** panel to see what the flow grants it, for example `read-only · goes online`. The flow's page under **Flows** shows the same line under each role.
+In the app, the **Flow setup** panel shows what the flow grants each role under the role's name, for example `read-only · goes online`. The flow's page under **Flows** shows the same line under each role.
 
 To change a role's permission, edit a local copy of the flow. See [Find and install flows](/user/flows) and [Skills and permissions](/builder/skills).
 

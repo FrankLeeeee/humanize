@@ -181,19 +181,6 @@ def _options(page: Page) -> None:
     page.get_by_label("Most it may cost, in dollars").fill("5")
 
 
-def _model_of(page: Page, role: str = "assistant") -> Locator:
-    """The chip a role of the flow picked has its nous picked from, in the panel."""
-    return page.locator(f"[data-hmz=role-row][data-role={role}] [data-hmz=pick-model]")
-
-
-def _pick_model(page: Page, model: str, role: str = "assistant") -> None:
-    """Picks a model for a role from its chip's menu."""
-    _model_of(page, role).click()
-    menu = page.get_by_role("menu", name="Nous")
-    menu.locator("[data-hmz=step-model]").click()
-    menu.locator(f"[data-value={model}]").click()
-
-
 #: The address of a flow's epic, as it opens: on its graph.
 _EPIC = re.compile(r".*#/epics/[^/?]+$")
 
@@ -220,55 +207,39 @@ def test_a_new_epic_offers_each_role_the_models_its_cli_runs(
 ) -> None:
     with served() as site, opened(site, engine=engine) as page:
         go(page, _NEW)
-        # The role is a row of the panel beside the form, in sight with nothing pressed:
-        # its name, and the nous that fills it on a chip.
+        # The role is a block of the panel beside the form, in sight with nothing pressed:
+        # its name, and the nous that fills it a part at a time, a field each.
         row = page.locator(
             "[data-hmz=flow-setup] [data-hmz=options] [data-hmz=role-row][data-role=assistant]"
         )
         expect(row).to_be_visible()
         expect(row.locator(".setup-role")).to_have_text("assistant")
-        chip = row.locator("[data-hmz=pick-model]")
-        expect(chip).to_have_text("Claude Code Haiku 4.5 Default")
-        expect(chip).to_have_attribute(
-            "aria-label", "Nous: Claude Code Haiku 4.5 Default"
+        harness = row.locator("[data-hmz=pick-cli]")
+        model = row.locator("[data-hmz=pick-model]")
+        expect(harness).to_have_attribute("aria-label", "Harness for assistant")
+        expect(harness).to_have_value("claude")
+        expect(model).to_have_value("claude-haiku-4-5")
+        expect(row.locator("[data-hmz=pick-effort]")).to_have_value("")
+        # No picker of a nous in the panel: the chat's own stays under the box, out of sight.
+        expect(row.locator("button[aria-label^='Nous:']")).to_have_count(0)
+        # The models the harness picked runs, and no other's, then typing one.
+        expect(model.locator("option")).to_have_text(
+            ["Haiku 4.5", "Opus 4.1", "Other…"]
         )
-        chip.click()
-        menu = page.get_by_role("menu", name="Nous")
-        # A row a level, never a list of every nous: what is picked at each.
-        expect(menu.locator(".choice.step")).to_contain_text(
-            ["Claude Code", "Haiku 4.5", "Default"]
-        )
-        # Under the chip, never over the page's bar, and inside the window: the panel at
-        # the window's edge has not the room for it at the chip's own left edge.
-        chip_box, menu_box = chip.bounding_box(), menu.bounding_box()
-        assert chip_box
-        assert menu_box
-        window = page.viewport_size
-        assert window
-        assert menu_box["y"] >= chip_box["y"] + chip_box["height"]
-        assert menu_box["x"] + menu_box["width"] <= window["width"]
-        # The models the harness picked runs, and no other's.
-        menu.locator("[data-hmz=step-model]").click()
-        expect(menu.locator(".nous-list [role=menuitem]")).to_have_text(
-            ["Haiku 4.5", "Opus 4.1"]
-        )
-        menu.locator("[data-value=claude-opus-4-1]").click()
-        expect(chip).to_have_text("Claude Code Opus 4.1 Default")
-        chip.click()
-        menu.locator("[data-hmz=step-effort]").click()
-        efforts = menu.locator("[role=menuitem][data-value]")
-        expect(efforts).to_have_text(
+        model.select_option("claude-opus-4-1")
+        expect(model).to_have_value("claude-opus-4-1")
+        # The efforts the model picked takes, and Default.
+        effort = row.locator("[data-hmz=pick-effort]")
+        expect(effort.locator("option")).to_have_text(
             ["Default", "Ultracode", "Max", "High", "Medium", "Low"]
         )
-        efforts.nth(2).click()
-        expect(chip).to_have_text("Claude Code Opus 4.1 Max")
-        expect(chip).to_have_attribute("data-agent", "claude/claude-opus-4-1:max")
+        effort.select_option(index=2)
+        expect(effort).to_have_value("max")
         # What is set is said where it is set, and nowhere under the box.
         expect(page.locator(".composer-summary")).to_have_count(0)
         expect(
             page.locator(
-                "[data-hmz=start] [data-hmz=composer-under] "
-                "button:visible[aria-label^='Nous:']"
+                "[data-hmz=start] [data-hmz=composer-under] button:visible[aria-label^='Nous:']"
             )
         ).to_have_count(0)
 
@@ -426,18 +397,27 @@ def test_a_model_no_cli_would_list_is_typed(
         raise OSError(f"{cli} is not answering")
 
     monkeypatch.setattr(hmz.coganchor.models, "ask", refused)
-    with served() as site, opened(site, engine=engine) as page:
+    wire = Wire()
+    with served() as site, opened(site, engine=engine, routed=wire.routes) as page:
         go(page, _NEW)
-        chip = _model_of(page)
-        chip.click()
-        menu = page.get_by_role("menu", name="Nous")
-        expect(menu).to_contain_text("claude is not answering")
-        menu.locator("[data-hmz=step-model]").click()
-        typed = menu.locator("[data-hmz=pick-model-typed]")
+        row = page.locator("[data-hmz=role-row][data-role=assistant]")
+        # The harness would not say: why is said by the fields, and a model is typed.
+        expect(row).to_contain_text("claude is not answering")
+        model = row.locator("[data-hmz=pick-model]")
+        typed = row.locator("[data-hmz=pick-model-typed]")
+        if model.is_visible():
+            model.select_option("…")
+        expect(typed).to_be_visible()
         typed.fill("claude-sonnet-4-5")
-        typed.press("Enter")
-        expect(chip).to_have_text("Claude Code Sonnet 4.5 Default")
-        expect(chip).to_have_attribute("data-agent", "claude/claude-sonnet-4-5")
+        page.get_by_label("Most it may cost, in dollars").fill("5")
+        page.locator("[data-hmz=composer-text]").fill("typed")
+        # What a start sends names the model as typed.
+        wire.holds("epic.start")
+        page.locator("[data-hmz=composer-text]").press("Enter")
+        wire.waits(page)
+        (said,) = wire.params("epic.start")
+        assert said["agents"]["assistant"] == "claude/claude-sonnet-4-5"
+        wire.lets_through()
 
 
 def _at(page: Page, selector: str) -> FloatRect:
@@ -2142,19 +2122,21 @@ def test_a_setup_is_kept_by_starting_an_epic_or_saving_it_and_by_nothing_else(
     with served() as site, opened(site, engine=engine) as page:
         go(page, _NEW)
         _options(page)
-        model = _model_of(page)
-        expect(model).to_have_text("Claude Code Haiku 4.5 Default")
-        _pick_model(page, "claude-opus-4-1")
+        model = page.locator(
+            "[data-hmz=role-row][data-role=assistant] [data-hmz=pick-model]"
+        )
+        expect(model).to_have_value("claude-haiku-4-5")
+        model.select_option("claude-opus-4-1")
         # Nothing saves it but a start or Save setup: the form holds no Save.
         expect(page.get_by_role("button", name="Save", exact=True)).to_have_count(0)
         page.reload()
         go(page, _NEW)
-        expect(model).to_have_text("Claude Code Haiku 4.5 Default")
+        expect(model).to_have_value("claude-haiku-4-5")
         expect(page.get_by_label("Most it may cost, in dollars")).to_have_value("")
 
         # Saved with Save setup, it is what the form opens on there, and no epic started.
         _options(page)
-        _pick_model(page, "claude-opus-4-1")
+        model.select_option("claude-opus-4-1")
         page.get_by_role("button", name="Save setup", exact=True).click()
         expect(
             page.get_by_role("status").filter(has_text="Setup saved.")
@@ -2162,7 +2144,7 @@ def test_a_setup_is_kept_by_starting_an_epic_or_saving_it_and_by_nothing_else(
         assert "#/new/chat" in page.url
         page.reload()
         go(page, _NEW)
-        expect(model).to_have_text("Claude Code Opus 4.1 Default")
+        expect(model).to_have_value("claude-opus-4-1")
         expect(page.get_by_label("Most it may cost, in dollars")).to_have_value("5")
 
 
@@ -2195,7 +2177,11 @@ def test_a_start_with_nothing_bounding_it_is_refused_where_the_budget_is_set(
 ) -> None:
     with served() as site, opened(site, engine=engine) as page:
         go(page, _NEW)
-        expect(_model_of(page)).to_have_text("Claude Code Haiku 4.5 Default")
+        expect(
+            page.locator(
+                "[data-hmz=role-row][data-role=assistant] [data-hmz=pick-model]"
+            )
+        ).to_have_value("claude-haiku-4-5")
         page.locator("[data-hmz=composer-text]").fill("spend what you like")
         page.locator("[data-hmz=composer-text]").press("Enter")
         expect(page.locator("[data-hmz=start] .composer-said")).to_contain_text(
@@ -2216,7 +2202,11 @@ def test_a_start_says_it_is_starting_until_the_epic_opens(
         go(page, _NEW)
         wire.holds("epic.start")
         _options(page)
-        expect(_model_of(page)).to_have_text("Claude Code Haiku 4.5 Default")
+        expect(
+            page.locator(
+                "[data-hmz=role-row][data-role=assistant] [data-hmz=pick-model]"
+            )
+        ).to_have_value("claude-haiku-4-5")
         page.locator("[data-hmz=composer-text]").fill("hold on")
         page.locator("[data-hmz=composer-text]").press("Enter")
         box = page.locator("[data-hmz=start]")
@@ -2268,7 +2258,11 @@ def test_the_flow_and_its_environment_are_profiled_apart(
         environment = page.get_by_label("Profile environment")
         expect(flow).not_to_be_checked()
         expect(environment).not_to_be_checked()
-        expect(_model_of(page)).to_have_text("Claude Code Haiku 4.5 Default")
+        expect(
+            page.locator(
+                "[data-hmz=role-row][data-role=assistant] [data-hmz=pick-model]"
+            )
+        ).to_have_value("claude-haiku-4-5")
         flow.check()
         page.locator("[data-hmz=composer-text]").fill("profile the flow")
         page.locator("[data-hmz=composer-text]").press("Enter")
@@ -2389,7 +2383,11 @@ def test_a_backup_target_is_added_picked_at_a_start_and_an_epic_uploaded_to_it(
         go(page, _NEW)
         _options(page)
         expect(page.locator("[data-hmz=backup] input[value=t]")).to_be_checked()
-        expect(_model_of(page)).to_have_text("Claude Code Haiku 4.5 Default")
+        expect(
+            page.locator(
+                "[data-hmz=role-row][data-role=assistant] [data-hmz=pick-model]"
+            )
+        ).to_have_value("claude-haiku-4-5")
         page.locator("[data-hmz=composer-text]").fill("back me up")
         page.locator("[data-hmz=composer-text]").press("Enter")
         page.wait_for_url(_EPIC)

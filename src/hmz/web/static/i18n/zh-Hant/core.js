@@ -140,8 +140,7 @@ export default {
   'Folders': '資料夾',
   'Opening…': '正在開啟…',
   // pickers.js: the agent and the environment of a role, picked a step at a time.
-  'CLI for {role}': '{role} 的執行框架',
-  'Account for {role}': '{role} 的帳號',
+  'Harness for {role}': '{role} 的執行框架',
   'Model for {role}': '{role} 的模型',
   'Effort for {role}': '{role} 的推理強度',
   'Model': '模型',

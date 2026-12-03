@@ -37,7 +37,7 @@ The epic starts and its page opens. With **Flow** left at **None**, the same pag
 
 ![Picking a flow, then a model and an effort for the reviewer role](/shots/user-epics-app.svg)
 
-*Pick the flow, then open a role's chip to change its model and effort.*
+*Pick the flow, then change a role's model and effort in its fields.*
 
 The epic runs on the [daemon](/user/daemons) the app shows, named at the foot of the sidebar. The form does not offer another: switch daemons there, or in **Settings > Daemons**, before you start.
 
@@ -45,7 +45,7 @@ The epic runs on the [daemon](/user/daemons) the app shows, named at the foot of
 | --- | --- |
 | **Folder** | The picker under the message box, beside **Flow**: a folder, **Open folder…**, or **No folder** for a fresh directory. |
 | **Environment** | For each environment role, set a **Backend**, a **Runtime** (when the backend is not this machine: a saved one, **Add runtime…**, or **Other host…** for SSH), and a **Directory** (on this machine, leave empty to use the starting folder). |
-| **Agents** | Click a role's chip to pick a virtual nous by name, or select **Harness**, **Account**, **Model** and **Effort**. Roles that can stay empty are marked **Optional**. Hover over a role's name to see its required harness, permissions and skills. |
+| **Agents** | Each role has its own block. Under the role's name, a line shows its required harness, permissions and skills. Below it, pick **Harness**, **Model** and **Effort** directly in the panel (the role runs as the account it was set up with, or the harness's own), or pick a virtual nous by name under **Virtual** at the top of **Harness**. Choose **Other…** under **Model** to type a model the harness does not list. Roles that can stay empty are marked **Optional**. |
 | **Parameters** | Fill one field per param. Shown only when the flow has params. |
 | **Budget** | Set at least one of **Cost, $**, **Time, min** or **Output tokens**. Each limit has its own box (**Cost graceful**, **Time graceful**, **Tokens graceful**), ticked at first: ticked, the active turn may finish when the limit is reached. |
 | **Backup** | Tick the backup targets to use; the default targets start ticked. Shown only when targets exist in settings. |

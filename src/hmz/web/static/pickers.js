@@ -200,37 +200,65 @@ export function agentChoice(role, kept, draw, { effort: withEffort = true, chang
 }
 
 /**
- * The agent filling one role, picked a step at a time, each from a select.
+ * The agent filling one role, picked a part at a time, each from a field of its own, in sight
+ * without a menu being opened: its harness -- or, first and apart, a virtual nous by its name --
+ * a model it runs, typed where none is listed, and an effort that model takes. The account it runs
+ * as is not picked here: it is the one it was set up with, else the one last picked of that
+ * harness in this browser, else the harness's own. Each field offers only what the ones before it
+ * allow, and a harness picked starts from what was last picked of it (Sections 3.8.8 and 3.8.8.1
+ * of protocol/web/web.md).
  *
  * @param {{name: string, clis: string[]}} role The role, and the CLIs here that could fill it.
- * @param {string} kept What fills it now, as `-a` spells it.
+ * @param {string} kept What fills it now, as `-a` spells it, or a virtual nous's name.
  * @param {() => void} changed Told whenever the choice changes.
+ * @param {{effort?: boolean, virtual?: (() => string[]) | null}} [how] Whether an effort is part
+ *   of it; and the virtual nous it offers, none where not given.
+ * @returns {{node: HTMLElement, value: () => string, open: () => void, leave: () => void}} The
+ *   fields; the nous picked, as `-a` spells it or by its name; a way to put the cursor in its
+ *   first field; and what to call once it is left.
  */
-export function agentPicker(role, kept, changed, { effort: withEffort = true } = {}) {
-  const cli = h('select', { 'aria-label': t('CLI for {role}', { role: role.name }), 'data-hmz': 'pick-cli' })
-  const account = h('select', { 'aria-label': t('Account for {role}', { role: role.name }), 'data-hmz': 'pick-account' })
+export function agentPicker(role, kept, changed, { effort: withEffort = true, virtual = null } = {}) {
+  const cli = h('select', { 'aria-label': t('Harness for {role}', { role: role.name }), 'data-hmz': 'pick-cli' })
   const model = h('select', { 'aria-label': t('Model for {role}', { role: role.name }), 'data-hmz': 'pick-model' })
   const effort = h('select', { 'aria-label': t('Effort for {role}', { role: role.name }), 'data-hmz': 'pick-effort' })
   // A model nobody could list is typed instead, as `-a` takes one.
   const typed = h('input', { type: 'text', placeholder: t('Model'), 'aria-label': t('Model name for {role}', { role: role.name }), 'data-hmz': 'pick-model-typed', hidden: true })
   const again = iconButton('resume', t('Refresh models'), { class: 'small' })
   const said = h('span', { class: 'hint', 'aria-live': 'polite' })
-  // A place a turn goes to is a CLI, an account and a model: no effort is part of it.
-  const node = h('div', { class: 'picker', 'data-hmz': 'agent-picker' }, field(t('CLI'), cli), field(t('Account'), account), field(t('Model'), model, typed), withEffort ? field(t('Effort'), effort) : null, again, said)
+  // What a virtual nous has no part of: it is picked by its name alone.
+  const modelField = field(t('Model'), model, typed)
+  const effortField = withEffort ? field(t('Effort'), effort) : null
+  const node = h('div', { class: 'picker', 'data-hmz': 'agent-picker' }, field(t('Harness'), cli), modelField, effortField, again, said)
   let typing = false
+  /** The virtual nous picked, by its name, or '' while a concrete one is. */
+  let named = virtual && kept && !kept.includes('/') ? kept : ''
 
-  const picked = agentChoice(role, kept, draw, { effort: withEffort, changed })
+  const picked = agentChoice(role, named ? '' : kept, draw, { effort: withEffort, changed: () => named || changed() })
   const { chosen } = picked
   const options = (offered, value) => offered.map((one) => h('option', { value: one.value, selected: one.value === value }, one.label))
 
   function draw(offered) {
-    fill(cli, options(offered.clis, chosen.cli))
-    fill(account, options(offered.accounts, chosen.account), h('option', { value: '+' }, t('Add account…')))
+    const names = virtual ? virtual() : []
+    const concrete = options(offered.clis, named ? null : chosen.cli)
+    // The virtual nous first, each by its name, apart from the harnesses under them.
+    fill(
+      cli,
+      names.length
+        ? [
+            h('optgroup', { label: t('Virtual') }, names.map((one) => h('option', { value: `virtual:${one}`, selected: one === named }, one))),
+            h('optgroup', { label: t('Concrete') }, concrete),
+          ]
+        : concrete,
+    )
+    for (const one of [modelField, effortField, again]) if (one) one.hidden = Boolean(named)
+    // Two models that would read alike each say who routes them, as the menu of a nous says them.
+    const mine = picked.nous().find((one) => one.cli === chosen.cli)
+    const labelled = new Map((mine ? mine.rows : []).map((one) => [one.model, one.named]))
     const none = offered.asking && !offered.models.length
     fill(
       model,
       none ? h('option', { value: chosen.model }, t('Asking…')) : null,
-      options(offered.models, chosen.model),
+      offered.models.map((one) => h('option', { value: one.value, selected: one.value === chosen.model }, labelled.get(one.value) || one.label)),
       offered.unlisted && !none ? h('option', { value: chosen.model, selected: true }, t('{model} (not listed)', { model: chosen.model })) : null,
       !offered.asking ? h('option', { value: '…', selected: typing }, t('Other…')) : null,
     )
@@ -243,23 +271,18 @@ export function agentPicker(role, kept, changed, { effort: withEffort = true } =
     effort.disabled = !offered.efforts.length
     again.disabled = !chosen.cli || offered.asking
     // One line, cut short where it is long: its tip says the whole of it.
-    said.textContent = said.dataset.tip = offered.asking ? t('Asking {harness} for models…', { harness: harnessName(chosen.cli) }) : offered.failed ? t('No models: {why}', { why: offered.failed }) : ''
+    const why = !role.clis.length ? t('No harness installed here can fill it.') : named ? '' : offered.asking ? t('Asking {harness} for models…', { harness: harnessName(chosen.cli) }) : offered.failed ? t('No models: {why}', { why: offered.failed }) : ''
+    said.textContent = said.dataset.tip = why
   }
 
   cli.addEventListener('change', () => {
-    Object.assign(chosen, { cli: cli.value, account: '', model: '', effort: '' })
     typing = false
-    picked.again()
-    changed()
-  })
-  account.addEventListener('change', () => {
-    if (account.value === '+') {
-      account.value = chosen.account
-      location.hash = hash('/settings/accounts')
-      return
+    if (cli.value.startsWith('virtual:')) named = cli.value.slice('virtual:'.length)
+    else {
+      named = ''
+      // Started from what was last picked of that harness in this browser, where it still has it.
+      Object.assign(chosen, harnessed(cli.value))
     }
-    Object.assign(chosen, { account: account.value, model: '', effort: '' })
-    typing = false
     picked.again()
     changed()
   })
@@ -280,7 +303,7 @@ export function agentPicker(role, kept, changed, { effort: withEffort = true } =
   })
   again.addEventListener('click', picked.refresh)
   picked.again()
-  return { node, value: picked.value, leave: picked.leave }
+  return { node, value: () => named || picked.value(), open: () => cli.focus(), leave: picked.leave }
 }
 
 /** An environment as `-e` spells it, taken apart: `backend[@provider][/workdir]`. */

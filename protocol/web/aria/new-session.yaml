@@ -15,7 +15,8 @@
     - button "Close panel"
     - heading "Flow setup" [level=2]
     - heading "Agents" [level=3]
-    - 'button /^Nous: /'
+    - combobox /^Harness for /
+    - combobox /^Model for /
     - heading "Budget" [level=3]
     - spinbutton "Most it may cost, in dollars"
     - spinbutton "Longest it may take, in minutes"

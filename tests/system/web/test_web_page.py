@@ -733,8 +733,7 @@ def test_a_flow_picked_keeps_its_set_up_in_a_panel_beside_the_start_form(
         parts = panel.locator("[data-hmz=options] > *")
         expect(parts.nth(0)).to_have_attribute("data-hmz", "setup-environment")
         expect(parts.nth(0).locator("h3")).to_have_text("Environment")
-        # Save setup, at the panel's foot, writes it down without starting anything.
-        expect(panel.locator("[data-hmz=save-setup]")).to_be_visible()
+        expect(panel.locator("[data-hmz=save-setup]")).to_have_count(0)
         # Neither the form nor its panel names or offers a daemon.
         expect(view.locator("[data-hmz=daemon]")).to_have_count(0)
         expect(view.get_by_role("button", name=re.compile("^Daemon"))).to_have_count(0)
@@ -2136,29 +2135,28 @@ def test_every_label_is_a_word_or_a_phrase(project: Path, engine: str) -> None:
 
 
 @pytest.mark.usefixtures("talking")
-def test_a_setup_is_kept_by_starting_an_epic_or_saving_it_and_by_nothing_else(
+def test_a_setup_saves_itself_once_it_is_complete_and_not_before(
     project: Path, engine: str
 ) -> None:
     with served() as site, opened(site, engine=engine) as page:
         go(page, _NEW)
-        _options(page)
         model = _model_of(page)
+        saved = page.locator("[data-hmz=setup-saved]")
         expect(model).to_have_text("Claude Code Haiku 4.5 Default")
+        # A change of a setup that cannot start -- nothing bounds it -- is not written down.
         _pick_model(page, "claude-opus-4-1")
-        # Nothing saves it but a start or Save setup: the form holds no Save.
+        expect(saved).to_have_text("Saved once the setup is complete.")
+        expect(page.get_by_role("button", name="Save setup")).to_have_count(0)
         expect(page.get_by_role("button", name="Save", exact=True)).to_have_count(0)
         page.reload()
         go(page, _NEW)
         expect(model).to_have_text("Claude Code Haiku 4.5 Default")
         expect(page.get_by_label("Most it may cost, in dollars")).to_have_value("")
 
-        # Saved with Save setup, it is what the form opens on there, and no epic started.
+        # Complete, it saves itself a moment later, and is what the form opens on there.
         _options(page)
         _pick_model(page, "claude-opus-4-1")
-        page.get_by_role("button", name="Save setup", exact=True).click()
-        expect(
-            page.get_by_role("status").filter(has_text="Setup saved.")
-        ).to_be_visible()
+        expect(saved).to_have_text("Saved for this folder.")
         assert "#/new/chat" in page.url
         page.reload()
         go(page, _NEW)

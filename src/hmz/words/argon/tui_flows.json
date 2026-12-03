@@ -521,6 +521,11 @@
    "wants": "said once the setup of the flow {flow} is saved for this workspace",
    "where": "one sentence under a list and in the transcript, with full stop; keep {flow}",
    "text": "The setup of {flow} is saved for this workspace."
+  },
+  {
+   "wants": "button on the terminal interface's page of a flow that writes down what the flow is set up with for this folder, without starting it",
+   "where": "a button label, sentence case, two words, no full stop",
+   "text": "Save setup"
   }
  ],
  "model": "gcp/google/gemini-4-argon"

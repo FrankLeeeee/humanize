@@ -244,13 +244,24 @@
 .setup-foot {
   flex: none;
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   padding: var(--space-8) var(--gutter);
   border-top: var(--border);
 }
 
 .setup-foot:has(> [hidden]:only-child) {
   display: none;
+}
+
+/* Whether what the panel holds is written down for the folder: said quietly, a refusal as one. */
+.setup-saved {
+  margin: 0;
+  font: var(--text-sm) / 16px var(--sans);
+  color: var(--ink-3);
+}
+
+.setup-saved.error {
+  color: var(--fail);
 }
 
 /* `Setup` says whether the panel is open, as a pane's button on a chat's bar does. */

@@ -55,7 +55,7 @@ If a required role is empty (`Pick an agent for reviewer.`) or no limit is set (
 
 As you fill the form, the daemon checks the setup, as `hmz flows check` does. Its reason for refusing, or a budget limit nothing can enforce, shows above the message box. The check never stops you from starting.
 
-Click **Save setup** at the foot of the **Flow setup** panel to save the form for that flow in that folder without starting an epic, as `hmz flows setup` does. The page shows `Setup saved.`, and the next new epic of that flow there opens with the same setup. **Save setup** is hidden when **No folder** is picked.
+Every change you make in the **Flow setup** panel is saved for that flow in that folder a moment later, as `hmz flows setup` does, without starting an epic; there is no save button. The foot of the panel says `Saving…`, then `Saved for this folder.`, and the next new epic of that flow there opens with the same setup. A setup still missing an agent for a required role, a required param or a budget limit cannot be saved yet: the foot says `Saved once the setup is complete.` until it is. Nothing is saved when **No folder** is picked.
 
 Click **Setup** beside the **Flow** picker to hide or show the panel. If no flow is installed, the **Flow** menu says `No flow installed yet.` above **Open Flows**.
 

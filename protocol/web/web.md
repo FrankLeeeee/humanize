@@ -1333,15 +1333,19 @@ exec` spell.
 **3.8.11** The backup targets MUST default to the default targets until an epic is started with
 another choice.
 
-**3.8.12** The form MUST NOT hold a `Save` button: what it holds MUST be written down without
-starting an epic by `Save setup` (Section 3.8.12.1) alone.
+**3.8.12** The form MUST NOT hold a `Save` button, a `Save setup` button or any other control that
+writes down what it holds: each change the user makes in the panel of Section 3.8.24 MUST be
+written down by itself, as Section 3.8.12.1 states.
 
-**3.8.12.1** At the foot of the panel of Section 3.8.24 the form MUST hold `Save setup` while a flow
-is picked in a workspace that is not `No folder`; pressing it MUST call `flows.setup` (Section 14.4
-of [METHODS]) with the workspace, the flow and what a start would send but `task` and `resume`,
-MUST then say `Setup saved.` for a moment, and MUST say a refusal over the box in the daemon's
-sentence. A required role with no agent or a budget with no limit MUST be refused as Section 3.8.14
-states, without asking the daemon.
+**3.8.12.1** While a flow is picked in a workspace that is not `No folder`, the form MUST call
+`flows.setup` (Section 14.4 of [METHODS]) with the workspace, the flow and what a start would send
+but `task` and `resume` once the user has changed what the panel holds and the panel has then not
+changed for 600 ms, or as the user leaves the form or the page within those 600 ms. It MUST
+NOT call it for what the panel holds when the form first draws it, nor while a refusal of Section
+3.8.14 holds, which the daemon would refuse. At the foot of the panel the form MUST say, in one
+quiet line, `Saving…` from the change until the call is answered, `Saved for this folder.` once it
+is, `Saved once the setup is complete.` while a refusal of Section 3.8.14 holds, and a refusal in
+the daemon's sentence; and nothing before the first change, or with `No folder` picked.
 
 **3.8.13** Starting an epic MUST write down what the form holds for that workspace, which is what
 the form next opens on there.
@@ -1474,7 +1478,7 @@ list.
 **3.8.24** While a flow is picked, the form MUST hold a panel beside it, `Flow setup`, drawn as the
 panel beside a chat is (Section 3.6.6.19): the bar running over both, the panel at the right of
 the page's middle and its box, and over the view on a screen as narrow as a phone's. The panel
-MUST hold what Section 3.8.6 states and, at its foot, `Save setup` (Section 3.8.12.1).
+MUST hold what Section 3.8.6 states and, at its foot, the line of Section 3.8.12.1.
 `Environment` MUST be the first part of what the flow is set up with, where the flow picked has an
 environment role, and MUST NOT be drawn where it has none: a row for each environment role of the
 flow picked, named by the role, whose directory on this machine, while none is typed,

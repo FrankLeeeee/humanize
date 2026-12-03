@@ -7,7 +7,7 @@
 // at the right how it runs: the model that answers it, starting from the chat agent that
 // workspace remembers, and what it may touch. With a flow, `Setup` follows them, which opens and
 // shuts the panel beside the form, `Flow setup` (views/flowsetup.js), where everything the epic
-// is set up with stands; `Save setup` at its foot writes it down without starting anything, and
+// is set up with stands, each change written down for the folder a moment after it is made, and
 // over the box the daemon says what it makes of it (`flows.check`), asked a moment after each
 // change. Picking an epic up again is the same form, on its flow. Once started, a chat is never
 // made an epic, nor an epic a chat (Sections 3.8 of protocol/web/web.md). Which hmz serves it,
@@ -31,7 +31,6 @@ import { ask, chatAsk } from '../held.js'
 import { readBackends, where } from '../pickers.js'
 import { firstWorkspace, folderFiles, goneNote, goneSaid, missing, unplaced, workspacePicker, workspaces } from '../places.js'
 import { bar, choice, dragged, keep, kept, section, sidePanel } from '../shell.js'
-import { toast } from '../ui.js'
 import { flowSetup } from './flowsetup.js'
 
 /** Where a flow is installed from: Flows, which is of no folder, on its flowverses. */
@@ -116,7 +115,8 @@ export function mount(root, { query }) {
   const heading = top.querySelector('h1')
 
   // The panel: what the flow is for, where each environment role works, and the rest of what it
-  // is set up with -- and, at its foot, `Save setup`, which starts nothing. Of no folder nothing is written.
+  // is set up with -- and, at its foot, whether what it holds is written down for the folder. Of no
+  // folder nothing is written.
   const about = h('p', { class: 'greeting-about' })
   const resumed = h('div', { class: 'resumed' })
   const rooms = h('div', { class: 'setup-rows setup-envs' })
@@ -124,11 +124,24 @@ export function mount(root, { query }) {
   // Where each environment role works, first; a flow with none has nothing to say of it.
   const rooming = h('section', { class: 'option-group', 'data-hmz': 'setup-environment', hidden: true }, h('h3', {}, t('Environment')), rooms)
   const options = h('div', { class: 'options', 'data-hmz': 'options' }, rooming, rest)
-  // Any change of the set-up has it checked again a moment later.
-  for (const kind of ['input', 'change']) options.addEventListener(kind, () => check())
-  const saving = h('button', { class: 'btn', type: 'button', 'data-hmz': 'save-setup', hidden: true }, t('Save setup'))
-  saving.addEventListener('click', () => save())
-  // Headed by its name in a row as high as the bar, as a chat's pane is; what scrolls under it, and `Save setup` at the foot.
+  // Any change the person makes to the set-up has it checked again, and written down, a moment later.
+  for (const kind of ['input', 'change'])
+    options.addEventListener(kind, () => {
+      check()
+      saveSoon()
+    })
+  // A choice picked from a menu of the panel -- a role's nous on its picker -- is a change too.
+  options.addEventListener('click', (event) => {
+    // A row that only goes to another level of the menu picks nothing.
+    const row = event.target instanceof Element ? event.target.closest('[role=menuitem], [role=menuitemradio]') : null
+    if (row && !row.classList.contains('step') && !row.classList.contains('step-back')) saveSoon()
+  })
+  /** How long the panel is left unchanged before what it holds is written down, in milliseconds. */
+  const SAVES = 600
+  /** The writing down still to come of what was last changed, if any. */
+  let saveTimer = 0
+  const saving = h('p', { class: 'setup-saved', role: 'status', 'data-hmz': 'setup-saved', hidden: true })
+  // Headed by its name in a row as high as the bar, as a chat's pane is; what scrolls under it, and at the foot whether it is written down.
   fill(panel.body, dragged(h('h2', { class: 'pane-title', 'data-hmz': 'pane-title' }, t('Flow setup')), 'deep', 'wide'), h('div', { class: 'panel-pane setup-pane' }, about, resumed, options), h('div', { class: 'setup-foot' }, saving))
 
   fill(
@@ -434,7 +447,7 @@ export function mount(root, { query }) {
     fill(rooms, setup.envs)
     rooming.hidden = !setup.envs.length
     fill(rest, setup.parts)
-    saving.hidden = scratch
+    saySaved('')
     drawn = true
     check()
     if (ran && !box.text.value) {
@@ -461,7 +474,8 @@ export function mount(root, { query }) {
     drawn = false
     checks.stop()
     fill(checkSaid)
-    saving.hidden = true
+    clearTimeout(saveTimer)
+    saySaved('')
   }
 
   /** Has the daemon check the epic as the form now holds it; one the form cannot yet read is not asked. */
@@ -478,35 +492,48 @@ export function mount(root, { query }) {
     checks.changed({ workspace, flow: picked.name, ...said, resume: run ? run.at : false })
   }
 
-  /** Writes down what the form holds as what the workspace runs the flow with, starting nothing. */
+  /** Says at the panel's foot whether what it holds is written down: `''` says nothing. */
+  function saySaved(text, refused = false) {
+    saving.hidden = !text
+    saving.textContent = text
+    saving.classList.toggle('error', refused)
+  }
+
+  /** Writes down what the panel holds a moment after the person last changed it. */
+  function saveSoon() {
+    clearTimeout(saveTimer)
+    // Of no folder nothing is written: its set-up is its own epic's alone.
+    if (!picked || !setup || gone || scratch) return
+    saySaved(t('Saving…'))
+    saveTimer = setTimeout(() => {
+      saveTimer = 0
+      save()
+    }, SAVES)
+  }
+
+  /**
+   * Writes down what the panel holds as what the workspace runs the flow with, starting nothing.
+   * What the daemon would refuse to write -- a role with no agent, a budget with no limit, a
+   * param left blank -- is not asked: it is written once it is whole.
+   */
   async function save() {
     if (!picked || !setup || gone || scratch) return
     const mine = setup
-    /** Says why it was not saved over the box, in place of what the check said. */
-    const refused = (error) => {
-      checks.stop()
-      fill(checkSaid, h('p', { class: 'error' }, error instanceof Error ? error.message : String(error)))
-    }
     let read
     try {
       read = setup.read()
-    } catch (error) {
-      error.mend?.()
-      refused(error)
+    } catch {
+      saySaved(t('Saved once the setup is complete.'))
       return
     }
-    saving.disabled = true
     try {
       await call('flows.setup', { workspace, flow: picked.name, ...read })
       // Another flow, or another workspace's, drawn since says nothing of this one.
       if (mine !== setup) return
       mine.saved(read)
-      toast(t('Setup saved.'))
-      check()
+      saySaved(t('Saved for this folder.'))
     } catch (error) {
-      if (mine === setup) refused(error)
-    } finally {
-      saving.disabled = false
+      if (mine === setup) saySaved(error instanceof Error ? error.message : String(error), true)
     }
   }
 
@@ -587,7 +614,17 @@ export function mount(root, { query }) {
     if (!location.hash.startsWith(hash('/settings'))) readBackends(workspace).catch(() => {})
   }
   window.addEventListener('hashchange', back)
+  /** Writes down now a change still to be written down: leaving the view, or the page, keeps it. */
+  const flush = () => {
+    if (!saveTimer) return
+    clearTimeout(saveTimer)
+    saveTimer = 0
+    save()
+  }
+  window.addEventListener('pagehide', flush)
   return () => {
+    flush()
+    window.removeEventListener('pagehide', flush)
     // Left, what is still being read draws nothing -- above all, it never puts its flow in the
     // address of the view the page went on to.
     loading = null

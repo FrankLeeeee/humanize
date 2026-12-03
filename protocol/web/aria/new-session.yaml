@@ -25,4 +25,3 @@
     - checkbox "Tokens graceful"
     - checkbox "Profile flow"
     - checkbox "Profile environment"
-    - button "Save setup"

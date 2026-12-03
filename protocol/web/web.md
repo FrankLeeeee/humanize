@@ -1346,16 +1346,23 @@ states, without asking the daemon.
 **3.8.13** Starting an epic MUST write down what the form holds for that workspace, which is what
 the form next opens on there.
 
-**3.8.14** The form MUST refuse to start an epic where a required role has no agent, or where no
-limit bounds what the epic spends, and MUST then open the panel of Section 3.8.24 and put the focus
-where what is missing is set.
+**3.8.14** The form MUST refuse to start an epic, without asking the daemon, where a required role
+has no agent (`Pick an agent for <role>.`), where a parameter is required and left blank or does
+not fit its type (the parameter's name, `: `, and what its field says of it), or where no limit
+bounds what the epic spends (`Set at least one limit of the budget.`), and MUST then open the panel
+of Section 3.8.24 and put the focus where what is missing is set.
 
 **3.8.14.1** While a flow is picked, over the box of Section 3.8.5 at its left, the form MUST say
 the answer of `flows.check` (Section 14.8 of [METHODS]) to what a start would send but
-`task`, asked once the form has not changed for 400 ms: a refusal with its one sentence, an
-answer whose `unreadable` is not empty with that text, and any other answer with nothing. It MUST
-say only the answer to what the form holds last, MUST say nothing where the call fails otherwise
-or the daemon has no such method, and MUST NOT keep an epic from being started.
+`task`, asked once the form has not changed for 400 ms: an answer whose `unreadable` is not empty
+with that text; a refusal with its one sentence, only once a start of that flow has been tried on
+the form; and any other answer with nothing. Until a start of the flow picked has been tried, the
+form MUST NOT say why it would not start. Once one has been tried and refused, it MUST say there,
+in place of what `flows.check` says, the first refusal of Section 3.8.14 the form then holds, where
+there is one, and MUST say each again as the form changes; the refusal of that start MUST be said
+there alone. It MUST say only the answer to what the form holds last, MUST say nothing where the
+call fails otherwise or the daemon has no such method, and MUST NOT keep an epic from being
+started.
 
 **3.8.15** Once the epic starts, the page MUST go to it; for a chat, to its conversation.
 

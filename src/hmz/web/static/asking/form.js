@@ -147,6 +147,23 @@ export function paramsForm(schema, kept = {}) {
       const said = form.read() || {}
       return Object.fromEntries(Object.entries(said).filter(([, one]) => one !== null && one !== '' && one !== undefined))
     },
+    /**
+     * What keeps the params from being started with -- a required one left blank, one that does
+     * not fit its type -- the first said in words, by its field, or null: `mend` says each by its
+     * field and puts the cursor in the first.
+     */
+    wrong() {
+      const found = form.check().filter((one) => one.path && one.path.length)
+      if (!found.length) return null
+      const first = found[0]
+      return {
+        message: `${paramLabel(first.path[0], given.properties[first.path[0]])}: ${first.message}`,
+        mend: () => {
+          form.show(found)
+          form.focusFirst()
+        },
+      }
+    },
   }
 }
 

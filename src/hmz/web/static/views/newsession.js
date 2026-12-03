@@ -105,11 +105,16 @@ export function mount(root, { query }) {
     desk: { add: ['files'], able: () => (scratch || !workspace ? NO_FOLDER : ''), left: [folderChip(place).node, flow.node, setupButton, environment.node], right: [permission.node, usage.node] },
   })
   box.node.dataset.hmz = 'start'
-  // Over the box: what the daemon says of the epic as it is set up.
+  // Over the box: what keeps the epic from starting, said once a start was tried and not before --
+  // in the page's words where the page can tell, else in the daemon's (`flows.check`) -- and what
+  // of its budget nothing can enforce, said as it is set.
   const checkSaid = h('div', { class: 'new-check-said', 'data-hmz': 'new-check', 'aria-live': 'polite' })
+  /** Whether a start of the flow picked was tried: until it is, nothing it lacks is said. */
+  let tried = false
+  const sayCheck = (text, refused) => fill(checkSaid, text ? h('p', { class: refused ? 'error' : 'note' }, text) : null)
   const checks = checker(
     (params) => call('flows.check', params, { behind: true }),
-    (said) => fill(checkSaid, said ? h('p', { class: said.refused ? 'error' : 'note' }, said.text) : null),
+    (said) => (said && said.refused && !tried ? sayCheck('') : sayCheck(said && said.text, said && said.refused)),
   )
   const steps = h('section', { class: 'next-steps', 'aria-label': t('Next steps'), 'data-hmz': 'next-steps', hidden: true })
   const top = bar({ title: t('New session') })
@@ -392,6 +397,8 @@ export function mount(root, { query }) {
 
   /** Picks a flow, or none, reading it and drawing what it is set up with in the panel. */
   async function choose(name, ran = run, focus = focusing()) {
+    // Another flow has had no start tried.
+    if (name !== flowName) tried = false
     choosing = name
     flowName = name
     run = ran
@@ -464,15 +471,19 @@ export function mount(root, { query }) {
     saving.hidden = true
   }
 
-  /** Has the daemon check the epic as the form now holds it; one the form cannot yet read is not asked. */
+  /**
+   * Has the daemon check the epic as the form now holds it; one the form cannot yet read is not
+   * asked. Once a start was tried, what the page itself finds missing is said first, in its words.
+   */
   function check() {
     if (!drawn || !picked || !setup || gone) return
     let said
     try {
+      if (tried) setup.read()
       said = setup.gather()
-    } catch {
+    } catch (error) {
       checks.stop()
-      fill(checkSaid)
+      sayCheck(tried ? error.message : '', true)
       return
     }
     checks.changed({ workspace, flow: picked.name, ...said, resume: run ? run.at : false })
@@ -566,6 +577,13 @@ export function mount(root, { query }) {
   async function startEpic(task) {
     if (gone) throw new Error(goneSaid(workspace))
     if (!picked || !setup) throw new Error(t('Pick a flow first.'))
+    /** Says why it did not start over the box, where it is said again as the form changes, and not twice. */
+    const refused = (error) => {
+      tried = true
+      checks.stop()
+      sayCheck(error.message, true)
+      return Object.assign(error, { said: true })
+    }
     let read
     try {
       read = setup.read()
@@ -573,11 +591,11 @@ export function mount(root, { query }) {
       // What is missing is set in the panel: it opens there.
       panel.open()
       error.mend?.()
-      throw error
+      throw refused(error)
     }
     // The answer says which host the epic went to, which the page follows.
     const started = await ask(workspace, 'start', { flow: picked.name, task, ...read, resume: run ? run.at : false, ...(scratch ? { scratch } : {}) }).catch((error) => {
-      throw unplaced(error, workspace)
+      throw refused(unplaced(error, workspace))
     })
     go(`/live?${new URLSearchParams(given({ workspace: started.workspace, slot: started.slot }))}`)
   }

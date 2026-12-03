@@ -101,3 +101,15 @@ test('a box that may be sent empty only while its view says so sends nothing typ
   assert.deepEqual(sends, [''])
   made.node.remove()
 })
+
+test('what sending throws is said over the box, unless the view has said it elsewhere', async () => {
+  let thrown = new Error('Set at least one limit of the budget.')
+  const made = composer({ placeholder: 'Message', label: 'Message', empty: true, submit: async () => { throw thrown } })
+  body.append(made.node)
+  await sent(made)
+  assert.match(made.said.textContent, /Set at least one limit/)
+  thrown = Object.assign(new Error('Set at least one limit of the budget.'), { said: true })
+  await sent(made)
+  assert.equal(made.said.textContent, '')
+  made.node.remove()
+})

@@ -2167,25 +2167,35 @@ def test_a_setup_is_kept_by_starting_an_epic_or_saving_it_and_by_nothing_else(
 
 
 @pytest.mark.usefixtures("talking")
-def test_a_new_epic_says_what_the_daemon_would_refuse_over_the_box(
+def test_what_keeps_an_epic_from_starting_is_said_over_the_box_once_a_start_was_tried(
     project: Path, engine: str
 ) -> None:
     with served() as site, opened(site, engine=engine) as page:
         go(page, _NEW)
         said = page.locator("[data-hmz=new-check]")
-        # Nothing bounds it yet: the daemon's own sentence, over the box.
-        expect(said.locator(".error")).to_contain_text("requires a budget")
-        page.screenshot(path=str(project / "check-refused.png"))
-        # Bounded in time, there is nothing to say.
-        minutes = page.get_by_label("Longest it may take, in minutes")
-        minutes.fill("10")
+        expect(_model_of(page)).to_have_text("Claude Code Haiku 4.5 Default")
+        # Nothing bounds it yet, and no start was tried: nothing is said of it.
+        page.wait_for_timeout(800)
         expect(said).to_be_empty()
-        page.screenshot(path=str(project / "check-clear.png"))
         # Bounded by a cost nothing prices, that is said, as no refusal.
-        minutes.fill("")
         _options(page)
         expect(said.locator(".note")).to_contain_text("cannot stop what it spends")
         page.screenshot(path=str(project / "check-unreadable.png"))
+        # Tried with nothing bounding it, the form refuses it itself, over the box.
+        page.get_by_label("Most it may cost, in dollars").fill("")
+        page.locator("[data-hmz=composer-text]").fill("spend what you like")
+        page.locator("[data-hmz=composer-text]").press("Enter")
+        expect(said.locator(".error")).to_have_text(
+            "Set at least one limit of the budget."
+        )
+        expect(page.locator("[data-hmz=start] .composer-said")).not_to_contain_text(
+            "Set at least one limit of the budget."
+        )
+        page.screenshot(path=str(project / "check-refused.png"))
+        # Bounded in time, there is nothing to say.
+        page.get_by_label("Longest it may take, in minutes").fill("10")
+        expect(said).to_be_empty()
+        page.screenshot(path=str(project / "check-clear.png"))
         assert "#/new/chat" in page.url
 
 
@@ -2198,7 +2208,7 @@ def test_a_start_with_nothing_bounding_it_is_refused_where_the_budget_is_set(
         expect(_model_of(page)).to_have_text("Claude Code Haiku 4.5 Default")
         page.locator("[data-hmz=composer-text]").fill("spend what you like")
         page.locator("[data-hmz=composer-text]").press("Enter")
-        expect(page.locator("[data-hmz=start] .composer-said")).to_contain_text(
+        expect(page.locator("[data-hmz=new-check]")).to_contain_text(
             "Set at least one limit of the budget."
         )
         # The keys are where what is missing is set, in the panel, open.

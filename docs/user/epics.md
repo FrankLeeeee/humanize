@@ -51,9 +51,9 @@ The epic runs on the [daemon](/user/daemons) the app shows, named at the foot of
 | **Backup** | Tick the backup targets to use; the default targets start ticked. Shown only when targets exist in settings. |
 | **Profile flow**, **Profile environment** | Tick to sample the flow or the agents' programs. |
 
-If a required role is empty (`Pick an agent for reviewer.`) or no limit is set (`Set at least one limit of the budget.`), the page refuses to start, opens the **Flow setup** panel and jumps to the missing field.
+If a required role is empty (`Pick an agent for reviewer.`), a required param is blank, or no limit is set (`Set at least one limit of the budget.`), the page refuses to start, says why above the message box, opens the **Flow setup** panel and jumps to the missing field. Nothing is said about what is missing until you try to start; after that, the message updates as you fill the form and disappears once the setup is complete.
 
-As you fill the form, the daemon checks the setup, as `hmz flows check` does. Its reason for refusing, or a budget limit nothing can enforce, shows above the message box. The check never stops you from starting.
+As you fill the form, the daemon checks the setup, as `hmz flows check` does. A budget limit nothing can enforce shows above the message box at once; the daemon's reason for refusing shows there only after you have tried to start. The check never stops you from starting.
 
 Click **Save setup** at the foot of the **Flow setup** panel to save the form for that flow in that folder without starting an epic, as `hmz flows setup` does. The page shows `Setup saved.`, and the next new epic of that flow there opens with the same setup. **Save setup** is hidden when **No folder** is picked.
 

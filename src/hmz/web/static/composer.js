@@ -20,7 +20,8 @@ import { choice, menu } from './shell.js'
  * @param {object} made
  * @param {string} made.placeholder What it says while empty.
  * @param {string} made.label What it is, to whoever cannot see it.
- * @param {(text: string) => Promise<unknown>} made.submit What sending does; what it throws is said.
+ * @param {(text: string) => Promise<unknown>} made.submit What sending does; what it throws is said,
+ *   unless it is marked `said`: the view has said it elsewhere.
  * @param {Node[]} [made.tools] What stands on its bar beside the send button.
  * @param {string} [made.value] What it holds to begin with.
  * @param {boolean | (() => boolean)} [made.empty] Whether it may be sent empty, or what says so as it is sent.
@@ -105,7 +106,8 @@ export function composer({ placeholder, label, submit, tools = [], value = '', e
       grow()
       offered?.close()
     } catch (error) {
-      fill(said, problem(error))
+      // One the view has said already, where it says such things, is not said twice.
+      fill(said, error && error.said ? null : problem(error))
     } finally {
       send.disabled = false
       form.classList.remove('busy')

@@ -28,9 +28,9 @@ import { envPicker } from '../pickers.js'
  * @param {string} how.folder The folder picked, '' for none: where an environment role left blank works.
  * @param {() => void} how.changed Told as a nous is picked: the set-up has changed.
  * @returns {{envs: Node[], parts: Node[], read: () => object, gather: () => object, saved: (said: object) => void, leave: () => void}}
- *   `envs`, a row an environment role; `parts`, the rest; `read`, what a start sends, refused
- *   where a required role has no agent or no limit bounds the budget, with `mend` putting the
- *   focus where it is set; `gather`, the same whether or not it would start.
+ *   `envs`, a row an environment role; `parts`, the rest; `read`, what a start sends, refused in
+ *   the page's words where a required role has no agent, a param is left blank or does not fit,
+ *   or no limit bounds the budget, with `mend` putting the focus where it is set; `gather`, the same whether or not it would start.
  */
 export function flowSetup(flow, { ran, kept: remembered, backends, runtimes, backup, folder, changed }) {
   const kept = ran
@@ -90,6 +90,8 @@ export function flowSetup(flow, { ran, kept: remembered, backends, runtimes, bac
     // what is missing is where the keys are.
     const unfilled = agents.find((role) => role.required && !pickers[role.name].value())
     if (unfilled) throw Object.assign(new Error(t('Pick an agent for {role}.', { role: unfilled.name })), { mend: () => pickers[unfilled.name].open() })
+    const unfit = params.wrong()
+    if (unfit) throw Object.assign(new Error(unfit.message), { mend: unfit.mend })
     if (!budget.read()) throw Object.assign(new Error(t('Set at least one limit of the budget.')), { mend: () => budget.fields.querySelector('input').focus() })
     return gather()
   }

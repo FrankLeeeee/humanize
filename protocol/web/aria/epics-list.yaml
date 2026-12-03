@@ -2,12 +2,11 @@
 # snapshot (Playwright 1.55), roles and accessible names only, matched partially: what is listed
 # MUST be there in this order, and what is not listed MAY be there too.
 - complementary "Chats and epics":
-  - link "Humanize, a new chat"
+  - link "Humanize, a new session"
   - button "Hide sidebar"
   - button "Back"
   - button "Forward"
-  - link "New chat"
-  - link "New epic"
+  - link "New session"
   - link "Search"
   - link "Flows"
   - navigation "Chats and epics":

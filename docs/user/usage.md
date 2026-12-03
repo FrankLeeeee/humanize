@@ -34,7 +34,7 @@ Click the ring at the end of the row under a chat's box. The popup shows:
 
 ![The Usage popup: what this chat spent, then what the folder shop spent today and over the last 7 days, and the Usage settings link](/shots/user-usage-popup.svg)
 
-On the **New chat** page, the ring shows only the folder's figures. With no folder picked, and in a chat that has no folder, the folder part reads **Every folder** and **Usage settings** opens the daemon's Usage page.
+On the **New session** page, the ring shows only the folder's figures. With no folder picked, and in a chat that has no folder, the folder part reads **Every folder** and **Usage settings** opens the daemon's Usage page.
 
 ### Watch a run
 

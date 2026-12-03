@@ -96,9 +96,9 @@ Three parts define the question:
 
 Open your project in Humanize Desktop.
 
-1. Click **New epic**.
-2. Confirm **Folder** shows your project. Click the **flow** button at the top and pick `@local/sign_off`.
-3. Under **Budget**, type `10` in **Time, min**.
+1. Click **New session**.
+2. Confirm the **Folder** picker shows your project. Click the **Flow** picker beside it and pick `@local/sign_off`.
+3. In the **Flow setup** panel, under **Budget**, type `10` in **Time, min**.
 4. In **Task**, type `Add a discount code to checkout`.
 5. Click **Send**.
 

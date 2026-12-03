@@ -71,6 +71,21 @@
    "where": "one line under the sidebar's list, one sentence with a full stop; keep {n}",
    "text": "{n} clients let go.",
    "one": "{n} client let go."
+  },
+  {
+   "wants": "action of a folder's menu in the terminal interface's sidebar that starts a new chat in that folder",
+   "where": "one row of a menu, sentence case, three words, no full stop",
+   "text": "New chat here"
+  },
+  {
+   "wants": "action of a folder's menu in the terminal interface's sidebar that starts a new epic of a flow in that folder",
+   "where": "one row of a menu, sentence case, three words, no full stop",
+   "text": "New epic here"
+  },
+  {
+   "wants": "what the terminal interface calls its page that starts a new epic of a flow, and the action that opens it",
+   "where": "a heading, a key hint and a row of a menu, sentence case, two words, no full stop",
+   "text": "New epic"
   }
  ],
  "model": "gcp/google/gemini-4-argon"

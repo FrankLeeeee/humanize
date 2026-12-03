@@ -131,8 +131,8 @@ export function mount(root, { query }) {
 
   // ------------------------------------------------------------------ installed
 
-  /** Where an epic of the flow is started. */
-  const newEpic = (flow) => hash(`/new?flow=${encodeURIComponent(flow)}`)
+  /** Where an epic of the flow is started: the start form, on it. */
+  const newEpic = (flow) => hash(`/new/chat?flow=${encodeURIComponent(flow)}`)
 
   /** Opens `Flowverses`, where a flow is installed from. */
   const browse = () => {
@@ -189,7 +189,7 @@ export function mount(root, { query }) {
               card.addEventListener('click', () => show(one.name))
               return menuOn(card, () => [
                 { head: one.name },
-                { label: t('New epic'), glyph: 'new', href: newEpic(one.name) },
+                { label: t('New session'), glyph: 'new', href: newEpic(one.name) },
                 { label: t('Show'), glyph: 'open', act: () => show(one.name) },
                 '-',
                 updates[one.name] ? { label: t('Update to {version}', { version: updates[one.name].to }), glyph: 'download', act: () => busy(t('Updating {name}…', { name: one.name }), 'flowverses.install', { flow: one.name, version: updates[one.name].to }) } : null,
@@ -221,7 +221,7 @@ export function mount(root, { query }) {
     if (chosen !== name) return
     const installed = ((verses && verses.installed) || []).find((one) => one.flow === name)
     const update = ((verses && verses.updates) || []).find((one) => one.flow === name)
-    const actions = [h('a', { class: 'btn primary', href: newEpic(flow.name) }, icon('new'), t('New epic'))]
+    const actions = [h('a', { class: 'btn primary', href: newEpic(flow.name) }, icon('new'), t('New session'))]
     if (update) actions.push(acting(t('Update to {version}', { version: update.to }), () => change('flowverses.install', { flow: name, version: update.to }), { busy: t('Updating…') }))
     if (installed) actions.push(confirming({ label: t('Uninstall'), ask: t('Uninstall {name}?', { name }), yes: t('Uninstall'), no: t('Cancel'), act: () => change('flowverses.uninstall', { flow: name }) }))
     const params = Object.entries(flow.params.properties || {})

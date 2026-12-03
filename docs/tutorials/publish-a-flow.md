@@ -152,7 +152,7 @@ Adding a flowverse clones the index without running code. Installing copies the 
 Flows are Python code that Humanize imports when listing flows. Install flows only from repositories you trust.
 :::
 
-Open the **Installed** tab to see `@team/review`. Click the card to view its declarations, and click **New epic** to start it.
+Open the **Installed** tab to see `@team/review`. Click the card to view its declarations, and click **New session** to start it.
 
 ![The Installed tab with the card @team/review 0.1.0 open: its description, its agent reviewer and its environment workspace](/shots/tutorials-publish-a-flow-installed.svg)
 

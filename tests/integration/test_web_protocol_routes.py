@@ -25,8 +25,7 @@ ROUTES = ROOT / "protocol" / "web" / "routes.yaml"
 
 #: The modules that read the query of each view of routes.yaml, by the view's name.
 _READERS = {
-    "new chat": ["views/newchat.js"],
-    "new epic": ["views/new.js"],
+    "new session": ["views/newsession.js"],
     "chat": [],
     "epic going": ["views/epic.js"],
     "epic": [],
@@ -119,12 +118,20 @@ def test_the_addresses_of_two_parts_loader_routes_alone_are_listed() -> None:
         assert pair in listed, pair
 
 
-def test_an_address_that_names_no_view_opens_a_new_chat() -> None:
-    # Section 3.4.2.1.1: the router's last resort is the new chat, as `""` is.
+def test_an_address_that_names_no_view_opens_the_start_form() -> None:
+    # Section 3.4.2.1.1: the router's last resort is the start form, as `""` is.
     app = _source("app.js")
-    assert "return VIEWS[parts[0]] || CHAT" in app
+    assert "return VIEWS[parts[0]] || VIEWS.new" in app
     assert "const named = known ? parts : ['new', 'chat']" in app
-    assert next(r for r in _routes() if r["template"] == "")["view"] == "new chat"
+    assert next(r for r in _routes() if r["template"] == "")["view"] == "new session"
+
+
+def test_the_form_of_a_new_epic_is_moved_to_the_start_form() -> None:
+    # Section 3.8.17: one form starts a chat and an epic, and `/new` is moved to it.
+    moved = next(m for m in _file()["moved"] if m["template"].startswith("/new{"))
+    assert _parts(moved["to"]) == ["new", "chat"]
+    assert _variables(moved["template"])[1] == _variables(moved["to"])[1]
+    assert "parts[0] === 'new'" in _source("api.js")
 
 
 def test_the_parts_under_an_epic_are_those_it_reads() -> None:

@@ -665,7 +665,7 @@ def test_no_daemon_is_chosen_but_at_the_foot_of_the_sidebar_and_under_daemons(
         page.keyboard.press("Escape")
         expect(page.locator(".overlay .dialog")).to_have_count(0)
 
-        views = ["/new", "/new/chat", "/flows", "/envs", "/search"]
+        views = ["/new/chat", "/flows", "/envs", "/search"]
         pages = [
             f"/settings/{one}"
             for one in (
@@ -701,8 +701,8 @@ def test_no_daemon_is_chosen_but_at_the_foot_of_the_sidebar_and_under_daemons(
             page.keyboard.press("Escape")
             expect(page.locator(".overlay .dialog")).to_have_count(0)
 
-        # The box of a new epic and of a new chat: none of its chips or menus names one.
-        for address in ("/new", "/new/chat"):
+        # The box of the start form: none of its pickers or menus names one.
+        for address in ("/new/chat",):
             go(page, address)
             for chip in page.locator("#page .chip-btn:visible").all():
                 assert not (chip.get_attribute("aria-label") or "").startswith("Daemon")

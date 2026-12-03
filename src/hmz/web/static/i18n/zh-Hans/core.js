@@ -302,7 +302,7 @@ export default {
   'Name copied': '已复制名称',
   'Pinned': '已置顶',
   'Loading…': '加载中…',
-  'New epic': '新建史诗',
+  'New session': '新建会话',
   'Search': '搜索',
   'Settings': '设置',
   'Import': '导入',

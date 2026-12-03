@@ -27,7 +27,7 @@ Agents do not wait for your approval before editing a file or running a command.
 
 ### In the app
 
-Find the permission chip under the message box, at the right, both on the **New chat** page and inside an active chat.
+Find the permission chip under the message box, at the right, both on the **New session** page while **Flow** is **None** and inside an active chat.
 
 1. Click the chip. It displays the current permission.
 2. Select **Read only**, **Edit this folder** or **Full access**.
@@ -56,7 +56,7 @@ New chats start at `workspace-write`. Pass `--permission read-only`, `workspace-
 
 ## Read a flow's permissions
 
-You choose which agent fills a role, but the flow defines what that role may touch. You cannot change role permissions from the **New epic** page or with `hmz exec` flags. A role's permission has three parts:
+You choose which agent fills a role, but the flow defines what that role may touch. You cannot change role permissions from the **Flow setup** panel or with `hmz exec` flags. A role's permission has three parts:
 
 | Part | Values | Default |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ class Reviewer(Agent):
 - **Path rules.** `allow(path)` grants read and write access to a path and everything under it. `read_only(path)` grants read access. `deny(path)` blocks all access. Paths must start with `.` (the working folder), `~` (your home directory) or `/`. The last matching rule wins.
 - **`network=False`.** The agent can reach only its model and sign-in hosts. Its built-in web search is also disabled when the CLI supports it.
 
-In the app, point at a role's name on the **New epic** page to see what the flow grants it, for example `read-only · goes online`. The flow's page under **Flows** shows the same line under each role.
+In the app, point at a role's name in the **Flow setup** panel to see what the flow grants it, for example `read-only · goes online`. The flow's page under **Flows** shows the same line under each role.
 
 To change a role's permission, edit a local copy of the flow. See [Find and install flows](/user/flows) and [Skills and permissions](/builder/skills).
 

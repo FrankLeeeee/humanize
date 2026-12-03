@@ -7,7 +7,7 @@ description: Set a flow up with a task, agents, places and a budget, and start i
 
 An epic is one run of a flow on one task. Before it starts, you set the agent for each role, where it works, and its budget.
 
-![The New epic page of Humanize Desktop, filled in and ready to start](/shots/user-epics-new.svg)
+![The New session page of Humanize Desktop with a flow picked and its Flow setup panel filled in, ready to start](/shots/user-epics-new.svg)
 
 ## What you set
 
@@ -28,12 +28,12 @@ An environment role tied to the folder has no row or option. It always works in 
 
 ## In the app {#in-the-app}
 
-1. Click **New epic** in the sidebar.
-2. Click **Flow** beside the heading and pick a flow.
-3. Fill the rows in the middle of the page.
-4. Type the task in the bottom box and press <kbd>enter</kbd>.
+1. Click **New session** in the sidebar.
+2. Click the **Flow** picker under the message box and pick a flow. The **Flow setup** panel opens beside the page.
+3. Fill the rows of the panel.
+4. Type the task in the message box and press <kbd>enter</kbd>.
 
-The epic starts and its page opens.
+The epic starts and its page opens. With **Flow** left at **None**, the same page starts a [chat](/user/chat) instead. Once a session has started, its kind is fixed: a chat shows **Flow: None** and a running epic shows its flow, and neither picker can be changed.
 
 ![Picking a flow, then a model and an effort for the reviewer role](/shots/user-epics-app.svg)
 
@@ -43,20 +43,21 @@ The epic runs on the [daemon](/user/daemons) the app shows, named at the foot of
 
 | Section | What to do |
 | --- | --- |
-| **Environment** | Pick the starting **Folder**: a folder, **Open folder…**, or **No folder** for a fresh directory. For each environment role, set a **Backend**, a **Runtime** (when the backend is not this machine: a saved one, **Add runtime…**, or **Other host…** for SSH), and a **Directory** (on this machine, leave empty to use the starting folder). |
+| **Folder** | The picker under the message box, beside **Flow**: a folder, **Open folder…**, or **No folder** for a fresh directory. |
+| **Environment** | For each environment role, set a **Backend**, a **Runtime** (when the backend is not this machine: a saved one, **Add runtime…**, or **Other host…** for SSH), and a **Directory** (on this machine, leave empty to use the starting folder). |
 | **Agents** | Click a role's chip to pick a virtual nous by name, or select **Harness**, **Account**, **Model** and **Effort**. Roles that can stay empty are marked **Optional**. Hover over a role's name to see its required harness, permissions and skills. |
 | **Parameters** | Fill one field per param. Shown only when the flow has params. |
 | **Budget** | Set at least one of **Cost, $**, **Time, min** or **Output tokens**. Each limit has its own box (**Cost graceful**, **Time graceful**, **Tokens graceful**), ticked at first: ticked, the active turn may finish when the limit is reached. |
 | **Backup** | Tick the backup targets to use; the default targets start ticked. Shown only when targets exist in settings. |
 | **Profile flow**, **Profile environment** | Tick to sample the flow or the agents' programs. |
 
-If a required role is empty (`Pick an agent for reviewer.`) or no limit is set (`Set at least one limit of the budget.`), the page refuses to start and jumps to the missing field.
+If a required role is empty (`Pick an agent for reviewer.`) or no limit is set (`Set at least one limit of the budget.`), the page refuses to start, opens the **Flow setup** panel and jumps to the missing field.
 
 As you fill the form, the daemon checks the setup, as `hmz flows check` does. Its reason for refusing, or a budget limit nothing can enforce, shows above the message box. The check never stops you from starting.
 
-Click **Save setup** above the message box to save the form for that flow in that folder without starting an epic, as `hmz flows setup` does. The page shows `Setup saved.`, and the next new epic of that flow there opens with the same setup. **Save setup** is hidden when **No folder** is picked.
+Click **Save setup** at the foot of the **Flow setup** panel to save the form for that flow in that folder without starting an epic, as `hmz flows setup` does. The page shows `Setup saved.`, and the next new epic of that flow there opens with the same setup. **Save setup** is hidden when **No folder** is picked.
 
-If no flow is installed, the page shows `No flow installed yet.` and a button for **Open Flows**.
+Click **Setup** beside the **Flow** picker to hide or show the panel. If no flow is installed, the **Flow** menu says `No flow installed yet.` above **Open Flows**.
 
 ## In the terminal {#in-the-terminal}
 

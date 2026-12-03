@@ -63,7 +63,7 @@ Write an objective the agent can verify for itself.
 
 ### In the app
 
-Start the flow from **New epic** (see [Flows](/user/flows)), then open the epic and select the worker's session. The thread shows the `/goal` prompt from the flow, everything the agent did, and where it stopped.
+Start the flow from **New session** (see [Flows](/user/flows)), then open the epic and select the worker's session. The thread shows the `/goal` prompt from the flow, everything the agent did, and where it stopped.
 
 ![The epic's thread in the app: one /goal prompt, then edits and test runs, then the agent's last message](/shots/builder-goals-thread.svg)
 

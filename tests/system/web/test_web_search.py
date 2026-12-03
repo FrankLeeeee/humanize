@@ -292,7 +292,7 @@ def test_search_is_moved_through_and_opened_by_the_keys(engine: str) -> None:
         expect(active).to_have_attribute("data-hmz", "import")
         expect(active).to_be_in_viewport()
         page.keyboard.press("ArrowUp")
-        expect(active).to_have_text("New chat")
+        expect(active).to_have_text("New session")
         page.keyboard.press("ArrowDown")
         page.keyboard.press("ArrowDown")
         expect(active).to_have_attribute("data-key", "e1")
@@ -407,7 +407,7 @@ def test_searchs_filters_stay_in_reach_under_its_tabs(engine: str) -> None:
         assert wire.params("runs.list")[-1]["flow"] == "chat"
 
         # What can be done stands under what was found, whatever was.
-        expect(page.locator("[data-hmz=search-new-chat]")).to_have_text("New chat")
+        expect(page.locator("[data-hmz=search-new-chat]")).to_have_text("New session")
         expect(page.locator("[data-hmz=import]")).to_have_text("Import")
 
 
@@ -723,7 +723,7 @@ def test_search_keeps_the_keys_and_leaves_the_page_as_it_was(engine: str) -> Non
 
         # Search left no step behind: Back goes to what was open before, not to Search.
         page.locator("[data-hmz=back]").click()
-        expect(page.locator("[data-hmz=new-chat]")).to_have_count(0)
+        expect(page.locator("[data-hmz=new-session]")).to_have_count(0)
         expect(dialog).to_have_count(0)
         assert "#/flows" in page.url
 
@@ -733,8 +733,8 @@ def test_search_keeps_the_keys_and_leaves_the_page_as_it_was(engine: str) -> Non
         expect(page.locator("[data-hmz=found] [data-hmz=epic]")).to_have_count(50)
         page.locator("[data-hmz=dialog-search] [data-hmz=search-new-chat]").click()
         expect(dialog).to_have_count(0)
-        expect(page.locator("[data-hmz=new-chat]")).to_be_visible()
+        expect(page.locator("[data-hmz=new-session]")).to_be_visible()
         page.locator("[data-hmz=back]").click()
-        expect(page.locator("[data-hmz=new-chat]")).to_have_count(0)
+        expect(page.locator("[data-hmz=new-session]")).to_have_count(0)
         expect(dialog).to_have_count(0)
         assert "#/flows" in page.url

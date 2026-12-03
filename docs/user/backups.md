@@ -51,9 +51,9 @@ Click **Edit** on a row to load the target into the form. Click **Remove**, then
 
 ### Choose where an epic goes
 
-On the **New epic** page, the **Backup** section shows a checkbox for each configured target. Default targets start ticked. Untick all of them to skip backing up the epic. Humanize remembers your choice for that flow in that folder.
+On the **New session** page, with a flow picked, the **Backup** section of the **Flow setup** panel shows a checkbox for each configured target. Default targets start ticked. Untick all of them to skip backing up the epic. Humanize remembers your choice for that flow in that folder.
 
-![The New epic page with a Backup group: lab is ticked and offsite is not](/shots/user-backups-new-epic.svg)
+![The Flow setup panel with a Backup group: lab is ticked and offsite is not](/shots/user-backups-new-epic.svg)
 
 ### Back up now
 

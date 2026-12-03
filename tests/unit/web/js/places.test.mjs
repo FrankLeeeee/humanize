@@ -313,18 +313,23 @@ test('a folder’s settings are a dialog of its own, at an address that names th
   assert.equal(workspaceAt('', 'usage'), '/workspace/archived?scratch=1')
 })
 
-test('an address of before leads to what it is now: a folder’s page of Settings to its dialog, a daemon in the query to that daemon', () => {
+test('an address of before leads to what it is now: a folder’s page of Settings to its dialog, a new epic to the start form, a daemon in the query to that daemon', () => {
   const moved = (path) => {
     const url = new URL(path, 'http://page')
     return api.movedTo(url.pathname.split('/').filter(Boolean).map(decodeURIComponent), url.searchParams)
   }
   // As addresses are: nothing to go to.
-  for (const path of ['/settings/general', '/settings/usage?days=7', '/workspace/setup?workspace=%2Fw%2Fapp', '/new?workspace=%2Fw', '/chats/c1']) assert.equal(moved(path), '', path)
+  for (const path of ['/settings/general', '/settings/usage?days=7', '/workspace/setup?workspace=%2Fw%2Fapp', '/new/chat?workspace=%2Fw&flow=f', '/chats/c1']) assert.equal(moved(path), '', path)
   // The pages of Settings that were a folder's.
   assert.equal(moved('/settings/workspace?workspace=%2Fw%2Fapp'), '#/workspace/setup?workspace=%2Fw%2Fapp')
   assert.equal(moved('/settings/workspace-usage?workspace=%2Fw%2Fapp&days=7'), '#/workspace/usage?workspace=%2Fw%2Fapp&days=7')
   assert.equal(moved('/settings/archived'), '#/workspace/archived')
   assert.equal(moved('/settings/workspace'), '#/workspace/setup')
+  // The form a new epic had of its own: the start form, on the flow and the epic it named.
+  assert.equal(moved('/new?workspace=%2Fw'), '#/new/chat?workspace=%2Fw')
+  assert.equal(moved('/new?flow=f&resume=e1&workspace=%2Fw'), '#/new/chat?flow=f&resume=e1&workspace=%2Fw')
+  assert.equal(moved('/new'), '#/new/chat')
+  assert.equal(moved('/new?flow=f&daemon=gpu'), '#/@gpu/new/chat?flow=f')
   // A daemon named in the query is the whole page's: the same address, of that daemon.
   assert.equal(moved('/settings/backup?daemon=gpu'), '#/@gpu/settings/backup')
   assert.equal(moved('/settings/general?daemon=local'), '#/settings/general')

@@ -21,9 +21,10 @@ const TRANSLATED = ['zh-Hans', 'zh-Hant']
 
 /**
  * What a Chinese catalog may say exactly as English does: the names the page keeps in Latin
- * script, and a text that is nothing but what is put in it.
+ * script, a text that is nothing but what is put in it, and `Flow` on the chip a flow is picked
+ * by, which keeps its English name.
  */
-const SAME = new Set(['Humanize', 'Ai-chan', 'Exomyth', 'EasyTier', 'OK'])
+const SAME = new Set(['Humanize', 'Ai-chan', 'Exomyth', 'EasyTier', 'OK', 'Flow@@picker'])
 
 /**
  * The words of the product that have a Chinese word of their own (the glossary of
@@ -343,9 +344,12 @@ test('a community node that is up is said to be online, not connected as a daemo
   assert.equal(t('up@@node'), 'up')
 })
 
+/** What a Chinese catalog says in Latin script all the same: the `Flow` chip under a box, named so in every language. */
+const LATIN = new Set(['Flow@@picker'])
+
 test('a Chinese text says the product’s words by the glossary, never in Latin script', () => {
   for (const language of TRANSLATED) {
-    const found = Object.entries(CATALOGS[language]).filter(([, value]) => forms(value).some((form) => GLOSSED.test(form))).map(([key]) => JSON.stringify(key))
+    const found = Object.entries(CATALOGS[language]).filter(([key]) => !LATIN.has(key)).filter(([, value]) => forms(value).some((form) => GLOSSED.test(form))).map(([key]) => JSON.stringify(key))
     assert.deepEqual(found, [], language)
   }
 })

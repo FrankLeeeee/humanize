@@ -15,6 +15,7 @@
   - button "Add"
   - textbox "What to say"
   - button "Send"
+  - 'button /^Flow: /'
   - 'button /^Environment: /'
   - 'button /^Nous: /'
   - 'button /^Permissions: /'

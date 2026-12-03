@@ -37,7 +37,7 @@ In the terminal interface, open `/settings runtimes` and use **Read SSH config**
 
 ## 2. Start a chat on the server
 
-1. Click **New chat**.
+1. Click **New session**.
 2. Click the environment chip (**This computer**) under the message box and pick `gpu-box` under **Runtimes**.
 3. Type `~/shop` when asked for the server directory and click **Use this directory**. The chip now shows `gpu-box · shop`.
 4. Type a task and press <kbd>enter</kbd>.
@@ -136,11 +136,11 @@ async def on_box(
         await builder.run(task, session=session)
 ```
 
-2. Click **New epic** and pick `@local/on_box`.
-3. On the `box` row, set **Backend** to **SSH host**, **Runtime** to `gpu-box`, and **Directory** to `~/shop`.
+2. Click **New session** and pick `@local/on_box` from the **Flow** picker.
+3. In the **Flow setup** panel, on the `box` row, set **Backend** to **SSH host**, **Runtime** to `gpu-box`, and **Directory** to `~/shop`.
 4. Set a budget, type the task, and send it.
 
-![The New epic form for @local/on_box: the box row is set to SSH host, gpu-box and ~/shop](/shots/tutorials-work-on-a-server-epic.svg)
+![The Flow setup panel for @local/on_box: the box row is set to SSH host, gpu-box and ~/shop](/shots/tutorials-work-on-a-server-epic.svg)
 
 From the command line, pass `-e` to fill the `box` row:
 

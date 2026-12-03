@@ -1,5 +1,5 @@
 // The page itself, laid out as Codex and Claude lay theirs out: the sidebar of every workspace's
-// chats and epics on the left, and whichever view the address names beside it -- a new chat or epic, its graph, one session's
+// chats and epics on the left, and whichever view the address names beside it -- the start form, an epic's graph, one session's
 // thread, the flows -- and Ai-chan's drawer beside it, with finding a run and the settings opened
 // over it as dialogs. Routed by the address's fragment, so that every view of the page is an
 // address that can be kept, shared or opened again, and the server serves one page for all of
@@ -20,7 +20,7 @@ import './installs.js'
 
 /** Every view, by the first part of the address that names it. */
 const VIEWS = {
-  new: () => import('./views/new.js'),
+  new: () => import('./views/newsession.js'),
   live: () => import('./views/epic.js'),
   chats: () => import('./views/epic.js'),
   epics: () => import('./views/epic.js'),
@@ -264,14 +264,10 @@ async function routing(mine) {
 /** An epic read back in by its path: an address under `epics` no epic is named. */
 const IMPORT = () => import('./views/import.js')
 
-/** A new chat, `new/chat`, beside a new epic of a flow, `new` (Section 3.8.17 of protocol/web/web.md). */
-const CHAT = () => import('./views/newchat.js')
-
-/** What draws the view an address names: one that names no view opens a new chat (Section 3.4.2.1.1 of protocol/web/web.md). */
+/** What draws the view an address names: one that names no view opens the start form, `new/chat` (Section 3.4.2.1.1 of protocol/web/web.md). */
 function loader(parts) {
   if (parts[0] === 'epics' && parts[1] === 'import' && parts.length === 2) return IMPORT
-  if (parts[0] === 'new' && parts[1] === 'chat') return CHAT
-  return VIEWS[parts[0]] || CHAT
+  return VIEWS[parts[0]] || VIEWS.new
 }
 
 async function view(mine, parts, query, key) {

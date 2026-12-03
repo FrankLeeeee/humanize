@@ -36,6 +36,7 @@ import { ask, chatAsk, follow } from '../held.js'
 import { pieces, t } from '../i18n.js'
 import { fronted, logKey, logs } from '../logged.js'
 import { chatPermission } from '../chips/permission.js'
+import { fixedFlow } from '../flow-picker.js'
 import { usageChip } from '../chips/usage.js'
 import { harnessName, modelName } from '../names.js'
 import { placed as envOf, where as envSpelled } from '../pickers.js'
@@ -175,7 +176,7 @@ export function mount(root, { parts, query }) {
                 ? h('p', { class: 'loading', role: 'status' }, chat ? t('Waiting for the chat to start…') : t('Waiting for the epic to be written down…'))
                 : chat
                   ? empty(t('This chat is no longer at this address.'), t(' Start one, or open a chat from the sidebar.'), h('a', { class: 'btn primary', href: hash('/new/chat') }, t('New chat')))
-                  : empty(t('No epic is going here.'), t(' Start one, or open an epic from the sidebar.'), h('a', { class: 'btn primary', href: hash('/new') }, t('New epic'))),
+                  : empty(t('No epic is going here.'), t(' Start one, or open an epic from the sidebar.'), h('a', { class: 'btn primary', href: hash('/new/chat') }, t('New session'))),
             ),
           )
         })
@@ -201,7 +202,7 @@ export function mount(root, { parts, query }) {
     const said = run || keptRun(detail)
     const chat = isChat(detail)
     if (!say) {
-      say = saying(here)
+      say = saying(here, '', { flow: flowName(detail.flow) })
       btw = asides(detail.workspace, detail.name, { chat })
     }
     // A chat is its one conversation, and is opened on it wherever it is opened, as a chat app
@@ -246,7 +247,7 @@ export function mount(root, { parts, query }) {
       const actions = []
       if (!chat && going && run.state === 'running') actions.push(stopWaits ? h('button', { class: 'btn danger', type: 'button', disabled: true }, t('Stopping…')) : confirming({ label: t('Stop'), ask: t('Stop this epic?'), yes: t('Stop'), no: t('Cancel'), busy: t('Stopping…'), held: true, act: () => stopping(detail.name) }))
       else if (!chat && going && run.state === 'stopping') actions.push(confirming({ label: t('Force stop'), ask: t('Close every session now?'), yes: t('Force stop'), no: t('Cancel'), busy: t('Stopping…'), act: () => ask(here, 'force') }))
-      if (!going && detail.picks_up && !chat) actions.push(h('a', { class: 'btn primary', href: hash(`/new?flow=${encodeURIComponent(detail.flow)}&resume=${encodeURIComponent(detail.name)}`) }, icon('resume'), t('Resume')))
+      if (!going && detail.picks_up && !chat) actions.push(h('a', { class: 'btn primary', href: hash(`/new/chat?flow=${encodeURIComponent(detail.flow)}&resume=${encodeURIComponent(detail.name)}`) }, icon('resume'), t('Resume')))
       if (!chat) actions.push(h('a', { class: 'icon-btn', href: hash(`/epics/${encodeURIComponent(detail.name)}/exomyth`), 'aria-label': t('Exomyth'), title: t('Exomyth'), 'data-hmz': 'exomyth-open' }, icon('chart')))
       if (!going) actions.push(h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('Export'), title: t('Export'), onclick: () => exported(detail.name).catch((error) => toast(error.message)) }, icon('download')))
       // How each target last took it, said on hover; read again as the epic is.
@@ -737,7 +738,7 @@ export function mount(root, { parts, query }) {
       // In a thread, a line goes to whose thread it is: a session, an agent, or a person.
       const to = mode.session || (mode.log ? (persons.has(mode.log) ? `outworlder:${mode.log}` : mode.log) : '')
       if (to && sayToKey !== to) {
-        sayTo = saying(here, to, { asked: () => askedIn(to) })
+        sayTo = saying(here, to, { asked: () => askedIn(to), flow: flowName(detail.flow) })
         sayToKey = to
       }
     }
@@ -779,7 +780,7 @@ export function mount(root, { parts, query }) {
       if (composer) return
       // A chat is carried on by saying something in it, never by resuming it.
       if (detail.picks_up && !chat)
-        dock.append(h('p', { class: 'dock-note' }, pieces('Ended · {resume}', { resume: h('a', { href: hash(`/new?flow=${encodeURIComponent(detail.flow)}&resume=${encodeURIComponent(detail.name)}`) }, t('Resume')) })))
+        dock.append(h('p', { class: 'dock-note' }, pieces('Ended · {resume}', { resume: h('a', { href: hash(`/new/chat?flow=${encodeURIComponent(detail.flow)}&resume=${encodeURIComponent(detail.name)}`) }, t('Resume')) })))
       // Imported from a workspace this machine has not got as it was: why it is not picked up here.
       else if (detail.foreign && !chat) dock.append(h('p', { class: 'dock-note', 'data-hmz': 'foreign' }, t('Imported · not resumable here: {why}', { why: detail.foreign })))
     })
@@ -1371,7 +1372,8 @@ export function mount(root, { parts, query }) {
     })
     const box = composed({
       // Under the box, at its left where the chat works, and at its right how it runs.
-      desk: { add: true, left: [environment.node], right: [model.node, permission.node, usage.node] },
+      // A chat runs no flow, and is never made to run one (Section 3.8.5.1 of protocol/web/web.md).
+      desk: { add: true, left: [fixedFlow(''), environment.node], right: [model.node, permission.node, usage.node] },
       placeholder: t('Reply…'),
       label: t('What to say'),
       complete: (text, caret) => completing(now(), text, caret),
@@ -1418,7 +1420,7 @@ export function mount(root, { parts, query }) {
         return go(`/new/chat?${new URLSearchParams(at)}`)
       case 'exit':
       case 'quit':
-        return go('/new')
+        return go('/new/chat')
       case 'resume':
       case 'epics':
         return go(`/search?${new URLSearchParams(at)}`)
@@ -1447,11 +1449,11 @@ export function mount(root, { parts, query }) {
   }
 
   /**
-   * Starts a flow a chat's line names, as New › Flow starts it, set up as this workspace last
-   * set that flow up; with no task, New › Flow is opened on it to be told one.
+   * Starts a flow a chat's line names, as the start form starts it, set up as this workspace last
+   * set that flow up; with no task, the start form is opened on it to be told one.
    */
   async function startFlow(workspace, flow, task) {
-    if (!flow || !task) return go(`/new?${new URLSearchParams({ ...given({ workspace }), ...(flow ? { flow } : {}) })}`)
+    if (!flow || !task) return go(`/new/chat?${new URLSearchParams({ ...given({ workspace }), ...(flow ? { flow } : {}) })}`)
     const { remembered } = await call('flows.get', { name: flow, workspace })
     const started = await ask(workspace, 'start', { ...remembered, flow, task })
     go(`/live?${new URLSearchParams(given({ workspace: started.workspace, slot: started.slot }))}`)

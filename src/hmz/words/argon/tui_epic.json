@@ -119,6 +119,16 @@
    "wants": "line under the epic panel when no browser could be opened for a face: say none opened and the file it was written to, {path}",
    "where": "one line under a list, two short sentences with full stops; keep {path}",
    "text": "No browser opened. The face is written to {path}."
+  },
+  {
+   "wants": "what the terminal interface calls its page that picks an epic up again, set up as it was started",
+   "where": "a heading across the top of a page, sentence case, two words, no full stop",
+   "text": "Resume epic"
+  },
+  {
+   "wants": "why an epic cannot be started from the terminal interface's page of a new epic: no flow is installed, so one is installed first, from Flows",
+   "where": "one sentence with a full stop beside the field that picks a flow",
+   "text": "Install a flow first, from Flows."
   }
  ],
  "model": "gcp/google/gemini-4-argon"

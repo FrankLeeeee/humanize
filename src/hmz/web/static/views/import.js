@@ -47,7 +47,7 @@ export function mount(root, { query }) {
     fill(
       body,
       h('p', { class: 'path selectable', title: path }, path),
-      h('p', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', autofocus: true, onclick: go }, t('Import')), h('a', { class: 'btn quiet', href: hash('/new') }, t('Cancel'))),
+      h('p', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', autofocus: true, onclick: go }, t('Import')), h('a', { class: 'btn quiet', href: hash('/new/chat') }, t('Cancel'))),
     )
   return () => {
     left = true

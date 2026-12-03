@@ -1,4 +1,4 @@
-// Traditional Chinese, in Taiwan’s words, `chat`: the texts of views/epic, epic, acting, composer, desk, transcript, graph, held, views/chatbar, views/newchat, chips/*, aichan, views/aichan.
+// Traditional Chinese, in Taiwan’s words, `chat`: the texts of views/epic, epic, acting, composer, desk, transcript, graph, held, views/chatbar, chips/*, aichan, views/aichan.
 
 export default {
   // views/epic.js: the bar of an epic or a chat, and what stands where nothing is going.
@@ -74,6 +74,8 @@ export default {
   'Called flows': '呼叫過的流程',
   'About this chat': '關於這個聊天',
   'Setup': '組態',
+  'Flow@@picker': 'Flow',
+  'A session’s flow is fixed once it starts.': '工作階段開始後，其流程即固定。',
   // views/epic.js: a chat's menu and its box.
   'Skill or flow': '技能或流程',
   'When a $ name is both': '當 $ 名稱兩者皆是時',
@@ -171,7 +173,7 @@ export default {
   'Completions': '自動完成',
   // views/epic.js: a chat moved
   'A turn is open. Move the chat once it is done.': '目前回合尚未結束，結束後再遷移聊天。',
-  // views/newchat.js
+  // views/newsession.js: a chat
   'What this folder has used': '這個資料夾的用量',
   'Message': '訊息',
   'Next steps': '後續步驟',

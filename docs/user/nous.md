@@ -23,7 +23,7 @@ Every nous has four retry settings: extra tries on failure, wait time between tr
 
 ### Pick a nous
 
-Click the nous chip under a chat box, on a role in **New epic**, for Ai-chan, or on a graph node. The menu lists virtual nous under **Virtual**. Under **Concrete**, pick **Harness**, **Account**, **Model** and **Effort** in order. Each step filters the next.
+Click the nous chip under a chat box, on a role in a flow's **Flow setup** panel, for Ai-chan, or on a graph node. The menu lists virtual nous under **Virtual**. Under **Concrete**, pick **Harness**, **Account**, **Model** and **Effort** in order. Each step filters the next.
 
 ![The chip opens, then Harness, Model and Effort are picked one after another](/shots/user-nous-chip.svg)
 

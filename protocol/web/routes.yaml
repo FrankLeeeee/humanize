@@ -17,23 +17,17 @@ prefix:
 routes:
   - template: ""
     kind: view
-    view: new chat
+    view: new session
     parameters: {}
-  - template: "/new/chat{?workspace,scratch,agent}"
+  - template: "/new/chat{?workspace,scratch,agent,flow,resume}"
     kind: view
-    view: new chat
+    view: new session
     parameters:
-      workspace: {type: path, required: false, meaning: "The workspace the form opens on (Section 3.8.18)."}
+      workspace: {type: path, required: false, meaning: "The workspace the form opens on (Section 3.8.1)."}
       scratch: {type: enum, values: ["1"], required: false, meaning: "`No folder` in place of a workspace (Section 3.8.3)."}
       agent: {type: string, required: false, meaning: "The agent the form opens with, as `-a` spells it (Section 3.8.19)."}
-  - template: "/new{?flow,resume,workspace,scratch}"
-    kind: view
-    view: new epic
-    parameters:
-      flow: {type: string, required: false, meaning: "The flow picked (Section 3.8.4)."}
-      resume: {type: string, required: false, meaning: "The name of the epic the new one picks up."}
-      workspace: {type: path, required: false, meaning: "The workspace the form opens on (Section 3.8.2)."}
-      scratch: {type: enum, values: ["1"], required: false, meaning: "`No folder` in place of a workspace (Section 3.8.3)."}
+      flow: {type: string, required: false, meaning: "The flow picked (Section 3.8.4); none where none is given."}
+      resume: {type: string, required: false, meaning: "The name of the epic the new one picks up (Section 3.8.16)."}
   - template: "/chats/{id}"
     kind: view
     view: chat
@@ -156,6 +150,9 @@ routes:
       workspace: {type: path, required: true, meaning: "The folder whose hosts are stopped (Section 3.5.7.2)."}
 
 moved:
+  - template: "/new{?flow,resume,workspace,scratch}"
+    to: "/new/chat{?flow,resume,workspace,scratch}"
+    clause: "3.8.17"
   - template: "/epics/{name}/logs"
     to: "/epics/{name}"
     clause: "3.4.2.5"

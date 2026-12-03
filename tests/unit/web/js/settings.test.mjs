@@ -82,8 +82,8 @@ test('the daemon bar draws the daemon by its name alone, its host said only in i
   assert.doesNotMatch(read('style.css'), /\.side-host\b/)
 })
 
-test('a new epic and a new chat name no daemon and offer none', () => {
-  for (const view of ['views/new.js', 'views/newchat.js', 'chips/environment.js', 'composer.js', 'views/search.js', 'views/flows.js', 'views/envs.js']) {
+test('the start form and the set-up of its flow name no daemon and offer none', () => {
+  for (const view of ['views/newsession.js', 'views/flowsetup.js', 'flow-picker.js', 'chips/environment.js', 'composer.js', 'views/search.js', 'views/flows.js', 'views/envs.js']) {
     const text = read(view)
     assert.doesNotMatch(text, /toDaemon|known\(\)|daemonChip|t\('Daemon'\)|t\('Connected to'\)/, view)
   }

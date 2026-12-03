@@ -386,18 +386,24 @@ def test_a_chat_is_drawn_as_a_chat_apps_session(project: Path, engine: str) -> N
         assert under["y"] >= boxed["y"] + boxed["height"]
         chips = page.locator("[data-hmz=say] [data-hmz=composer-under] button:visible")
         assert chips.evaluate_all("all => all.map((one) => one.dataset.hmz)") == [
+            "flow",
             "environment",
             "chat-model",
             "permission",
             "chat-usage",
         ]
+        # It runs no flow, and is never made to: the picker says so and picks nothing.
+        expect(chips.first).to_have_attribute("aria-label", "Flow: None")
+        expect(chips.first).to_have_attribute("aria-disabled", "true")
+        chips.first.click(force=True)
+        expect(page.get_by_role("menu", name="Flow")).to_have_count(0)
         # Where it works, at the left; how it runs, at the right.
-        expect(chips.first).to_have_text("This computer")
-        expect(chips.first).to_have_attribute(
+        expect(chips.nth(1)).to_have_text("This computer")
+        expect(chips.nth(1)).to_have_attribute(
             "aria-label", "Environment: This computer"
         )
-        expect(chips.nth(1)).to_have_text("Claude Code Haiku 4.5 Default")
-        for hook in ("environment", "chat-model", "permission", "chat-usage"):
+        expect(chips.nth(2)).to_have_text("Claude Code Haiku 4.5 Default")
+        for hook in ("flow", "environment", "chat-model", "permission", "chat-usage"):
             assert _box(page, f"[data-hmz=say] [data-hmz={hook}]")["height"] == 24
         # Usage is a ring 24px square while the chat has spent nothing to say, the last
         # of the row and set in from the box's edge.
@@ -914,6 +920,7 @@ def test_a_new_chats_chips_and_menus_are_a_chat_apps(
             " one.querySelector('button')).getAttribute('aria-label'))"
         ) == [
             "Folder: project",
+            "Flow: None",
             "Environment: This computer",
             "Nous: Claude Code Haiku 4.5 Default",
             "Permissions: Edit this folder",
@@ -1076,24 +1083,28 @@ def test_a_form_read_late_leaves_the_focus_where_it_was_put(
         expect(model).to_have_text("Claude Code Haiku 4.5 Default")
         assert page.evaluate(_FOCUSED) == "composer-text"
 
-        # A new epic's form reads its flow the same way.
-        reads("/new?flow=goal", "flows.get")
+        # With a flow picked, the form reads it the same way.
+        reads("/new/chat?flow=goal", "flows.get")
         wire.lets_through()
+        # Read once its set-up in the panel beside the form is no longer being read.
+        drawn = page.locator("[data-hmz=flow-setup] [data-hmz=options]")
+        expect(drawn).not_to_have_attribute("aria-busy", "")
         expect(box).to_have_attribute("placeholder", "What should goal do?")
         assert page.evaluate(_FOCUSED) == "composer-text"
-        reads("/new?flow=goal", "flows.get")
-        picker = page.locator("[data-hmz=flow-picker]")
+        reads("/new/chat?flow=goal", "flows.get")
+        picker = page.locator("[data-hmz=start] [data-hmz=flow]")
         picker.click()
-        expect(page.get_by_role("menu", name="Flows")).to_be_visible()
+        expect(page.get_by_role("menu", name="Flow")).to_be_visible()
         page.keyboard.press("Escape")
         expect(picker).to_be_focused()
         wire.lets_through()
+        expect(drawn).not_to_have_attribute("aria-busy", "")
         expect(box).to_have_attribute("placeholder", "What should goal do?")
-        assert page.evaluate(_FOCUSED) == "flow-picker"
+        assert page.evaluate(_FOCUSED) == "flow"
 
 
 @pytest.mark.parametrize("width", [1296, 390])
-def test_a_new_epic_with_no_flow_says_so_where_it_is_read(
+def test_with_no_flow_installed_the_flow_menu_says_so_and_the_form_starts_a_chat(
     project: Path, engine: str, width: int
 ) -> None:
     # A machine with no flow installed, as hmz is installed: it ships none.
@@ -1104,38 +1115,25 @@ def test_a_new_epic_with_no_flow_says_so_where_it_is_read(
             site, engine=engine, width=width, height=800, routed=wire.routes
         ) as page,
     ):
-        go(page, "/new")
-        # hmz ships no flow: the middle of the page says so, and where one is installed.
-        lacking = page.locator("[data-hmz=no-flow]")
-        expect(lacking).to_be_visible()
-        expect(lacking).to_contain_text("No flow installed yet.")
-        assert _box(page, "[data-hmz=no-flow]")["height"] > 40
-        opens = lacking.locator("[data-hmz=no-flow-open]")
-        expect(opens).to_have_text("Open Flows")
+        go(page, "/new/chat?flow=goal")
+        # A flow not on offer is none: the form starts a chat, and draws no panel.
+        picker = page.locator("[data-hmz=start] [data-hmz=flow]")
+        expect(picker.locator("b")).to_have_text("None")
+        expect(page.locator("[data-hmz=flow-setup]")).to_be_hidden()
+        expect(page.locator("[data-hmz=start] [data-hmz=environment]")).to_be_visible()
+        page.wait_for_url(lambda url: "flow=" not in url)
+        # Its menu says there is none, and where one is installed.
+        picker.click()
+        menu = page.get_by_role("menu", name="Flow")
+        expect(menu.locator("[data-hmz=no-flow]")).to_have_text(
+            "No flow installed yet."
+        )
+        expect(menu.locator("[role=menuitem] .choice-label")).to_have_text(
+            ["None", "Open Flows"]
+        )
+        opens = menu.get_by_role("menuitem", name="Open Flows")
         # Flows is of no folder: where one is installed, its flowverses.
         expect(opens).to_have_attribute("href", re.compile(r"#/flows\?tab=verses$"))
-        # What picks the flow says there is none, and offers the same.
-        picker = page.locator("[data-hmz=flow-picker]")
-        expect(picker.locator("b")).to_have_text("None")
-        picker.click()
-        expect(
-            page.get_by_role("menu", name="Flows").get_by_role("menuitem")
-        ).to_have_text(["Open Flows"])
-        page.keyboard.press("Escape")
-        # Of what a flow is set up with there is where it runs alone -- no daemon, which
-        # the foot of the sidebar says -- and no Options.
         expect(page.get_by_role("button", name="Options", exact=True)).to_have_count(0)
-        expect(page.locator("[data-hmz=options] > *:visible")).to_have_count(1)
-        expect(
-            page.locator("[data-hmz=options] [data-hmz=setup-environment]")
-        ).to_be_visible()
-        expect(page.locator("[data-hmz=options] [data-hmz=role-row]")).to_have_count(0)
-        # Started all the same, it is refused with what to do first.
-        text = page.locator("[data-hmz=composer-text]")
-        text.fill("do it")
-        text.press("Enter")
-        expect(page.locator("[data-hmz=start] .composer-said")).to_have_text(
-            "Install a flow first, from Flows."
-        )
         opens.click()
         expect(page).to_have_url(re.compile(r"#/flows"))

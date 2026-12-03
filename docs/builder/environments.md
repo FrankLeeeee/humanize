@@ -160,9 +160,9 @@ The person running the flow sets the location for each `Env` role. `LocalEnv` ro
 
 ### In the app
 
-On the **New epic** page, find **Environment** and set the **Backend** and **Directory** for each `Env` role. A backend other than this machine also has a **Runtime** to pick.
+On the **New session** page, pick the flow from the **Flow** picker, find **Environment** in the **Flow setup** panel and set the **Backend** and **Directory** for each `Env` role. A backend other than this machine also has a **Runtime** to pick.
 
-![The Environment section of the New epic page for the tested flow: the folder shop, then a row for the reports role with Backend set to This machine and Directory ~/reports](/shots/builder-environments-form.svg)
+![The Environment section of the Flow setup panel for the tested flow: a row for the reports role with Backend set to This machine and Directory ~/reports](/shots/builder-environments-form.svg)
 
 While the epic runs, open the **Epic** panel and click **Open its 3 environments** under **Environments** (the number is how many the epic holds). The Environments view lists each environment by role. Directories created with `derive_subdir` appear nested under their parent environment.
 

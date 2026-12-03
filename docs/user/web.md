@@ -78,8 +78,8 @@ See [Page addresses and shortcuts](/reference/web) for the full list.
 
 From top to bottom, the sidebar contains:
 
-- The top row: the Humanize mark (opens a new chat), **Hide sidebar**, **Back**, and **Forward**.
-- Action links: **New chat**, **New epic**, **Search**, and **Flows**. **Flows** shows a badge count when installed flows have a newer release.
+- The top row: the Humanize mark (opens **New session**), **Hide sidebar**, **Back**, and **Forward**.
+- Action links: **New session**, **Search**, and **Flows**. **New session** starts a chat, or an epic when you pick a flow from the **Flow** picker under its message box. **Flows** shows a badge count when installed flows have a newer release.
 - Your chats and epics. Click a row to open it, or point at it to see its full task, state, and start time. An epic row displays its state, flow, and age; click its arrow to list its agents and their sessions. An idle chat row shows only its title. It adds `Running` during an open turn, `Failed` when a turn failed, was refused, or crashed, and a dot when waiting for you. Point at a dot to see `Awaiting input` for a waiting chat or `Unread` for a row updated since you last opened it. See [Organise chats](/user/manage-chats) and [History and search](/user/history) for row actions.
 - The active daemon at the foot: its name, machine, and state. An online daemon shows `idle` or the count of running epics, such as `2 live`. Otherwise it shows `connecting`, `asking`, `installing`, `failed`, or `not connected`. Click it to switch daemons or open **Settings** or **Usage**. When a newer `hmz` is out, it shows an arrow badge and its menu adds **Update**, which copies `hmz update`. Click the gear beside it to open [Settings](/user/settings). To add daemons, see [Connect to other machines](/user/daemons).
 
@@ -101,19 +101,19 @@ Point at any group heading to reveal its **Group and sort** button (always visib
 | **Sort by** | **Last updated**, **Created** | **Last updated** |
 | **Show** | **Chats**, **Epics** | Both |
 
-**Date** groups items into `Today`, `Yesterday`, `Last 7 days`, `Last 30 days`, and `Older`. **None** puts everything into one `All` group. Pinned rows always appear first under `Pinned`. When you do not group by folder, folders appear at the bottom under `Folders`; click one to start a new chat in it, or click its **More options** button for the folder menu. Each group shows up to 20 rows before a **Show {n} more** button. Click **Reset to defaults** to restore all three settings. On the heading of a folder, and of `No folder`, the menu ends with **Workspace settings**, which opens that folder's own [settings dialog](/user/settings#workspace-settings).
+**Date** groups items into `Today`, `Yesterday`, `Last 7 days`, `Last 30 days`, and `Older`. **None** puts everything into one `All` group. Pinned rows always appear first under `Pinned`. When you do not group by folder, folders appear at the bottom under `Folders`; click one to open **New session** on it, or click its **More options** button for the folder menu. Each group shows up to 20 rows before a **Show {n} more** button. Click **Reset to defaults** to restore all three settings. On the heading of a folder, and of `No folder`, the menu ends with **Workspace settings**, which opens that folder's own [settings dialog](/user/settings#workspace-settings).
 
 The sidebar loads 60 chats and 60 epics at a time. When the daemon holds more, click **Show more** at the bottom of the list to load the next 60. Running epics sort as the most recently updated, and folders with a running epic appear first.
 
 ### Manage folder groups
 
-When grouped by folder, each folder is a heading, and chats without a folder appear under `No folder`. Click a folder name to collapse or expand its rows. Click **+** on the heading beside **Group and sort** to start a new chat in that folder, or right-click the heading to open the folder menu.
+When grouped by folder, each folder is a heading, and chats without a folder appear under `No folder`. Click a folder name to collapse or expand its rows. Click **+** on the heading beside **Group and sort** to open **New session** on that folder, or right-click the heading to open the folder menu.
 
-![The menu of the shop folder: its path, then New chat here, New epic here, Search here, Copy path, Collapse, Workspace settings and Usage](/shots/user-web-folder-menu.svg)
+![The menu of the shop folder: its path, then New session here, Search here, Copy path, Collapse, Workspace settings and Usage](/shots/user-web-folder-menu.svg)
 
 | Item | What it does |
 | --- | --- |
-| **New chat here**, **New epic here** | Start a chat or epic in this folder |
+| **New session here** | Open **New session** on this folder, to start a chat or an epic there |
 | **Search here** | Open Search filtered to this folder |
 | **Copy path** | Copy the folder path |
 | **Collapse** / **Expand** | Fold or unfold the group's rows |
@@ -129,7 +129,7 @@ Right-click empty space in the list, between its groups, and choose **Import** t
 
 ## Keyboard shortcuts
 
-On a Mac, press <kbd>cmd</kbd> instead of <kbd>ctrl</kbd>. The sidebar shows the first two shortcuts beside **Search** and **New chat**.
+On a Mac, press <kbd>cmd</kbd> instead of <kbd>ctrl</kbd>. The sidebar shows the first two shortcuts beside **Search** and **New session**.
 
 | Keys | What it does |
 | --- | --- |

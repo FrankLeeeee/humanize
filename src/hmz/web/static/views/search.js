@@ -291,7 +291,7 @@ export function mount(root, { query }) {
       'div',
       { class: 'search-group', role: 'group', 'aria-label': t('Actions'), onpointerleave: () => (detail.style.minHeight = '') },
       h('div', { class: 'search-heading', 'aria-hidden': 'true' }, t('Actions')),
-      option(h('a', { class: 'search-action', href: hash('/new/chat'), 'data-hmz': 'search-new-chat' }, t('New chat')), 'new-chat'),
+      option(h('a', { class: 'search-action', href: hash('/new/chat'), 'data-hmz': 'search-new-chat' }, t('New session')), 'new-chat'),
       option(h('button', { class: 'search-action', type: 'button', 'data-hmz': 'import', onclick: pick }, t('Import')), 'import'),
     )
 
@@ -312,7 +312,7 @@ export function mount(root, { query }) {
           search.focus()
         } }, t('Clear filters')),
       chat: () => h('a', { class: 'btn primary', href: hash('/new/chat'), 'data-hmz': 'search-start-chat' }, t('New chat')),
-      epic: () => h('a', { class: ['btn', does.length === 1 && 'primary'], href: hash('/new'), 'data-hmz': 'search-start-epic' }, t('New epic')),
+      epic: () => h('a', { class: ['btn', does.length === 1 && 'primary'], href: hash('/new/chat'), 'data-hmz': 'search-start-epic' }, t('New session')),
     }
     return pressed(empty(title, text, ...does.map((one) => buttons[one]())))
   }

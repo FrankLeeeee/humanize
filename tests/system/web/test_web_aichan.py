@@ -150,7 +150,6 @@ def test_ai_chans_button_ends_the_bar_of_every_view(project: Path, engine: str) 
     with served() as site, opened(site, engine=engine) as page:
         drawer = page.locator("[data-hmz=aichan]")
         for address in (
-            "/new",
             "/new/chat",
             f"/new/chat?workspace={project.resolve()}",
             "/flows",
@@ -631,7 +630,7 @@ def test_a_conversation_is_made_with_the_nous_picked_and_drawn_in_bubbles(
 ) -> None:
     wire = Wire()
     with served() as site, opened(site, engine=engine, routed=wire.routes) as page:
-        go(page, "/new")
+        go(page, "/new/chat")
         drawer = _drawer(page)
         drawer.locator("[data-hmz=aichan-new]").click()
         chat = drawer.locator("[data-hmz=aichan-chat]")
@@ -894,7 +893,7 @@ def test_a_conversation_whose_host_went_is_opened_again_and_carried_on(
             assert listed()["state"] == "folded"
             answered = listed()["latest"]
 
-        go(page, "/new")
+        go(page, "/new/chat")
         drawer = _drawer(page)
         row = drawer.locator("[data-hmz=aichan-conversation]")
         expect(row.locator("[data-hmz=aichan-latest]")).to_have_text(answered)

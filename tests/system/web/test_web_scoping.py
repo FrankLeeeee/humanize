@@ -44,39 +44,37 @@ def test_an_address_naming_local_draws_every_view_and_keeps_naming_it(
 ) -> None:
     wire = Wire()
     with served() as site, opened(site, engine=engine, routed=wire.routes) as page:
-        go(page, "/@local/new")
-        expect(page.locator("[data-hmz=flow-picker] b")).to_be_visible()
+        go(page, "/@local/new/chat")
+        expect(page.locator("[data-hmz=flow] b")).to_be_visible()
         nav = page.locator(".side-nav a")
         expect(page.locator(".side-nav a > span:not(.side-badge)")).to_have_text(
-            ["New chat", "New epic", "Search", "Flows"]
+            ["New session", "Search", "Flows"]
         )
         for one in nav.all():
             expect(one).to_have_attribute("href", re.compile(r"^#/@local/"))
-        # The mark and the first entry open a new chat, the second a new epic.
+        # The mark and the first entry open the start form.
         expect(page.locator(".side-top .brand")).to_have_attribute(
             "href", "#/@local/new/chat"
         )
         expect(nav.nth(0)).to_have_attribute("href", "#/@local/new/chat")
-        expect(nav.nth(1)).to_have_attribute("href", "#/@local/new")
-        expect(nav.nth(1)).to_have_attribute("aria-current", "page")
+        expect(nav.nth(0)).to_have_attribute("aria-current", "page")
 
-        # A new chat from the first entry, from its keys and from the mark, each its own entry.
+        # The start form from the first entry, from its keys and from the mark.
         nav.nth(0).click()
-        expect(page.locator(".view[data-hmz=new-chat]")).to_be_visible()
+        expect(page.locator(".view[data-hmz=new-session]")).to_be_visible()
         assert page.evaluate("location.hash").startswith("#/@local/new/chat")
         expect(nav.nth(0)).to_have_attribute("aria-current", "page")
-        expect(nav.nth(1)).not_to_have_attribute("aria-current", "page")
 
         page.locator(".side-nav a[data-nav=flows]").click()
         expect(page.locator("[data-hmz=flows] .card").first).to_be_visible()
         assert page.evaluate("location.hash").startswith("#/@local/flows")
         page.keyboard.press("Control+Shift+O")
-        expect(page.locator(".view[data-hmz=new-chat]")).to_be_visible()
+        expect(page.locator(".view[data-hmz=new-session]")).to_be_visible()
         assert page.evaluate("location.hash").startswith("#/@local/new/chat")
         page.locator(".side-nav a[data-nav=flows]").click()
         expect(page.locator("[data-hmz=flows] .card").first).to_be_visible()
         page.locator(".side-top .brand").click()
-        expect(page.locator(".view[data-hmz=new-chat]")).to_be_visible()
+        expect(page.locator(".view[data-hmz=new-session]")).to_be_visible()
         page.locator(".side-nav a[data-nav=flows]").click()
         expect(page.locator("[data-hmz=flows] .card").first).to_be_visible()
 
@@ -133,20 +131,20 @@ def test_another_daemon_is_switched_to_and_back(project: Path, engine: str) -> N
         )
 
         # The same daemon, named, is no switch.
-        go(page, "/@local/new")
+        go(page, "/@local/new/chat")
         assert page.evaluate("switched") == []
 
         go(page, "/@other/flows")
         assert page.evaluate("switched") == ["other"]
         expect(page.locator("[data-hmz=flows] .card").first).to_be_visible()
-        expect(page.locator(".side-nav a[data-nav=new]")).to_have_attribute(
-            "href", "#/@other/new"
+        expect(page.locator(".side-nav a[data-nav='new/chat']")).to_have_attribute(
+            "href", "#/@other/new/chat"
         )
         expect(page.locator("[data-hmz=workspace]").first).to_be_visible()
         since = len(wire.calls)
-        page.locator(".side-nav a[data-nav=new]").click()
-        expect(page.locator("[data-hmz=flow-picker] b")).to_be_visible()
-        page.wait_for_url(re.compile(r"#/@other/new\?"))
+        page.locator(".side-nav a[data-nav='new/chat']").click()
+        expect(page.locator("[data-hmz=flow] b")).to_be_visible()
+        page.wait_for_url(re.compile(r"#/@other/new/chat\?"))
         # Asked of `other` over a session of its own, not over Local's.
         local = wire.over[0]
         later = [
@@ -159,7 +157,7 @@ def test_another_daemon_is_switched_to_and_back(project: Path, engine: str) -> N
         assert later
         assert local not in later, wire.over
 
-        go(page, "/new")
+        go(page, "/new/chat")
         assert page.evaluate("switched") == ["other", "local"]
         expect(page.locator(".side-nav a[data-nav=flows]")).to_have_attribute(
             "href", "#/flows"

@@ -30,9 +30,9 @@ Set the profiling switches when you [start an epic](/user/epics). They apply to 
 
 ### In the app {#profile-in-the-app}
 
-On **New epic**, tick **Profile flow**, **Profile environment** or both, then start the epic.
+On **New session**, pick the flow, tick **Profile flow**, **Profile environment** or both in the **Flow setup** panel, then start the epic.
 
-![The New epic page with Profile flow and Profile environment ticked under the budget](/shots/user-tracing-switches.svg)
+![The Flow setup panel with Profile flow and Profile environment ticked under the budget](/shots/user-tracing-switches.svg)
 
 ### In the terminal {#profile-in-the-terminal}
 

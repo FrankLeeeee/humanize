@@ -1,4 +1,4 @@
-// Simplified Chinese, `chat`: the texts of views/epic, epic, acting, composer, desk, transcript, graph, held, views/chatbar, views/newchat, chips/*, aichan, views/aichan.
+// Simplified Chinese, `chat`: the texts of views/epic, epic, acting, composer, desk, transcript, graph, held, views/chatbar, chips/*, aichan, views/aichan.
 
 export default {
   // views/epic.js: the bar of an epic or a chat, and what stands where nothing is going.
@@ -74,6 +74,8 @@ export default {
   'Called flows': '调用过的流程',
   'About this chat': '关于此聊天',
   'Setup': '配置',
+  'Flow@@picker': 'Flow',
+  'A session’s flow is fixed once it starts.': '会话开始后，其流程即固定。',
   // views/epic.js: a chat's menu and its box.
   'Skill or flow': '技能或流程',
   'When a $ name is both': '当 $ 名称两者皆是时',
@@ -171,7 +173,7 @@ export default {
   'Completions': '补全',
   // views/epic.js: a chat moved
   'A turn is open. Move the chat once it is done.': '当前轮次尚未结束，结束后再迁移聊天。',
-  // views/newchat.js
+  // views/newsession.js: a chat
   'What this folder has used': '此文件夹的用量',
   'Message': '消息',
   'Next steps': '下一步',

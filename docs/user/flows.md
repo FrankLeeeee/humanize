@@ -34,7 +34,7 @@ Click **Flows** in the sidebar to see the **Installed** and **Flowverses** tabs.
 
 ![The Flowverses tab: Install is clicked on rlar, which then shows on the Installed tab](/shots/user-flows-install.svg)
 
-Installed flows appear as cards on the **Installed** tab. Click a card to view its description, ref, resumability, agent roles, environments, and params. Click **New epic** to run it; see [Start an epic](/user/epics).
+Installed flows appear as cards on the **Installed** tab. Click a card to view its description, ref, resumability, agent roles, environments, and params. Click **New session** to run it: the **New session** page opens with the flow picked. See [Start an epic](/user/epics).
 
 When no flows are installed, the tab shows `No flows installed yet.` with a **Browse Flowverses** button.
 
@@ -49,8 +49,8 @@ When a flowverse lists a newer release for an installed flow, the sidebar **Flow
 | Update | Open the card and click **Update to 0.2.0**, or right-click the card and select it from the menu. |
 | Switch to another release | On the **Flowverses** tab, select the release next to the flow and click **Switch**. A `✓` marks the installed release. |
 | Uninstall | Click **Uninstall** on the open card or on the **Flowverses** tab, then confirm. |
-| Copy a flow's name | Right-click the card and select **Copy name**. The menu also offers **New epic** and **Show**. |
-| Copy a flow into a folder | Click **New epic**, pick the folder under **Environment**, open the flow menu next to **New epic**, and select **Copy here**. The flow goes into the folder's `.hmz/flows/` and the form switches to the copy. The **Flows** page belongs to no folder, so it has no **Copy here**. |
+| Copy a flow's name | Right-click the card and select **Copy name**. The menu also offers **New session** and **Show**. |
+| Copy a flow into a folder | Click **New session**, pick the folder from the **Folder** picker, pick the flow from the **Flow** picker, then open the **Flow** picker again and select **Copy here**. The flow goes into the folder's `.hmz/flows/` and the form switches to the copy. The **Flows** page belongs to no folder, so it has no **Copy here**. |
 
 ![A flowverse's tab: the release list, Switch, Uninstall, Fetch and Remove](/shots/user-flows-flowverse.svg)
 
@@ -117,7 +117,7 @@ Uninstalling a flow and removing a flowverse ask first and name what goes. While
 
 Place a Python file or folder in `.hmz/flows/` to use it in the current project, or in `~/.local/share/hmz/flows/` to use it everywhere. Humanize loads these flows directly and reloads them whenever you save changes. To build one, see [Write your first flow](/tutorials/first-flow) and [Anatomy of a flow](/builder/flow).
 
-In the app, the **Flows** page lists installed flows and those in `~/.local/share/hmz/flows/`, but not a project's. Select project flows from the **New epic** page.
+In the app, the **Flows** page lists installed flows and those in `~/.local/share/hmz/flows/`, but not a project's. Select project flows from the **Flow** picker of the **New session** page.
 
 ## Start a flow from a chat line
 
@@ -132,7 +132,7 @@ $ralph_loop Add a discount code to checkout
 ![The terminal prompt offering flows after $r](/shots/user-flows-terminal-dollar.svg)
 
 - In the terminal, the flow starts immediately if it is already configured for this folder. Otherwise, `/flow` opens on its roles and starts the epic when you save. If you omit the task, nothing starts: the flow is set up and the terminal tells you to give it a task with `/flow <name> <task>`.
-- In the app, the flow starts using the folder's last setup for that flow. If you omit the task, the **New epic** page opens with the flow selected.
+- In the app, the flow starts using the folder's last setup for that flow. If you omit the task, the **New session** page opens with the flow selected.
 - Typing `/flow ralph_loop` followed by a task works the same way in both interfaces.
 
 If a skill shares a name with a flow, the chat preference determines which one `$` runs. See [Commands, skills and files in a chat](/user/chat-input).

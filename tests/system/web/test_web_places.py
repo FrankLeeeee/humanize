@@ -28,12 +28,9 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.usefixtures("daemon")
 
 
-#: The control that names the folder picked, by the form it is on: a new chat keeps it on
-#: `Folder` under its box, a new epic in `Environment` in the middle of the page.
-_FOLDER = {
-    "/new/chat": "[data-hmz=start] [data-hmz=folder]",
-    "/new": "[data-hmz=setup-folder] [data-hmz=workspace-picker]",
-}
+#: The control that names the folder picked: `Folder`, under the start form's box, whether or
+#: not a flow is picked.
+_FOLDER = {"/new/chat": "[data-hmz=start] [data-hmz=folder]"}
 
 
 @pytest.fixture
@@ -196,8 +193,8 @@ def test_a_folder_that_is_gone_is_never_opened_on_and_says_so_where_it_is_named(
         written.rmdir()
 
         with opened(site, engine=engine) as page:
-            # Neither form opens on it, nor offers it.
-            for address in ("/new/chat", "/new"):
+            # The start form neither opens on it nor offers it.
+            for address in ("/new/chat",):
                 go(page, address)
                 chip = page.locator(_FOLDER[address])
                 expect(chip.locator("b")).to_have_text(project.name)
@@ -224,11 +221,11 @@ def test_a_folder_that_is_gone_is_never_opened_on_and_says_so_where_it_is_named(
             folder.locator(".side-folder").click(button="right")
             menu = page.locator(".popover.context")
             expect(menu.get_by_role("menuitem", name="Search here")).to_be_visible()
-            for label in ("New chat here", "New epic here", "Flows here"):
+            for label in ("New session here", "Flows here"):
                 expect(menu.get_by_role("menuitem", name=label)).to_have_count(0)
             page.keyboard.press("Escape")
             # Named by the address, it stays picked, says so, and starts nothing.
-            for address in ("/new/chat", "/new"):
+            for address in ("/new/chat",):
                 go(page, f"{address}?workspace={other}")
                 chip = page.locator(_FOLDER[address])
                 expect(page.locator("#page [data-hmz=folder-gone]")).to_have_text(gone)
@@ -238,7 +235,7 @@ def test_a_folder_that_is_gone_is_never_opened_on_and_says_so_where_it_is_named(
                     "There is no directory"
                 )
                 chip.click()
-                # A new chat lists the folders in its `Folder`, a new epic in `Folders`.
+                # `Folder` lists the folders.
                 rows = page.locator(".popover[role=menu]")
                 expect(rows.locator("[data-missing]")).to_have_text("otherMissing")
                 page.keyboard.press("Escape")
@@ -351,69 +348,57 @@ async def mine(
 
 
 @pytest.mark.parametrize("engine", ENGINES)
-@pytest.mark.parametrize("form", ["/new/chat", "/new"])
-def test_the_folder_is_picked_in_environment_and_not_in_the_bar(
-    project: Path, other: Path, form: str, engine: str
+@pytest.mark.parametrize("flow", ["", "@user/mine"])
+def test_the_folder_is_picked_under_the_box_and_not_in_the_bar(
+    project: Path, other: Path, flow: str, engine: str
 ) -> None:
-    """A new chat and a new epic keep the folder a control of its own, and neither switches kind."""
-    chat = form == "/new/chat"
+    """The start form keeps the folder a picker under its box, with a flow picked or none."""
+    write_flow(hmz.data() / "flows", "mine", _OWN)
     with served() as site, opened(site, engine=engine) as page:
-        go(page, f"{form}?workspace={other}")
-        chip = page.locator(_FOLDER[form])
+        go(page, f"/new/chat?workspace={other}" + (f"&flow={flow}" if flow else ""))
+        chip = page.locator(_FOLDER["/new/chat"])
         named = chip.locator("b")
         expect(named).to_have_text("other")
+        expect(page.locator("[data-hmz=flow] b")).to_have_text(flow or "None")
         expect(
             page.locator("[data-hmz=bar] [data-hmz=workspace-picker]")
         ).to_have_count(0)
         expect(page.locator("[data-hmz=new-kind]")).to_have_count(0)
-        # A new chat's bar holds nothing of the form's; a new epic's, its flow alone.
-        expect(page.locator("[data-hmz=bar] [data-hmz=flow-picker]")).to_have_count(
-            0 if chat else 1
-        )
+        # The bar holds nothing of the form's: the flow is picked under the box.
+        expect(page.locator("[data-hmz=bar] [data-hmz=flow]")).to_have_count(0)
         box = page.locator("[data-hmz=start] .composer-box").bounding_box()
         under = chip.bounding_box()
         assert box is not None
         assert under is not None
-        if chat:
-            # Under the box, at its left, the first chip there, set in from the box's
-            # edge as its Add button is: it names the folder, and no daemon.
-            expect(chip).to_have_text("other")
-            assert under["y"] >= box["y"] + box["height"]
-            assert 0 <= under["x"] - box["x"] <= 12
+        # Under the box, at its left, the first picker there, set in from the box's edge as
+        # its Add button is: it names the folder, and no daemon.
+        expect(chip).to_have_text("other")
+        assert under["y"] >= box["y"] + box["height"]
+        assert 0 <= under["x"] - box["x"] <= 12
+        expect(
+            page.locator("[data-hmz=composer-under] [data-hmz=workspace-picker]")
+        ).to_have_count(0)
+        if flow:
+            # The panel of the flow's set-up names no folder, and no daemon.
+            panel = page.locator("[data-hmz=flow-setup]")
+            expect(panel).to_be_visible()
             expect(
-                page.locator("[data-hmz=composer-under] [data-hmz=workspace-picker]")
+                panel.locator("[data-hmz=folder], [data-hmz=workspace-picker]")
             ).to_have_count(0)
-        else:
-            # In the middle of the page, over the box, the first row of what the flow is
-            # set up with: nothing of where it works is under the box, and no daemon is
-            # named or offered on the form.
-            assert under["y"] + under["height"] <= box["y"]
             expect(
-                page.locator("[data-hmz=options] .setup-row").first
-            ).to_have_attribute("data-hmz", "setup-folder")
-            expect(page.locator("[data-hmz=new-epic] [data-hmz=daemon]")).to_have_count(
-                0
-            )
-            expect(
-                page.locator("[data-hmz=composer-under] :is(button, input)")
+                page.locator("[data-hmz=new-session] [data-hmz=daemon]")
             ).to_have_count(0)
 
         chip.click()
-        menu = page.get_by_role("menu", name="Folder" if chat else "Folders")
-        if chat:
-            # A chat app's folder menu: each folder one row by its name, its path said
-            # where it is pointed at, under no heading, and no daemon among them.
-            expect(menu.locator(".popover-head")).to_have_count(0)
-            expect(menu.locator("[data-daemon]")).to_have_count(0)
-            expect(menu.locator("[data-folder] .choice-about")).to_have_count(0)
-            expect(menu.get_by_role("menuitem", name="project")).to_have_attribute(
-                "data-tip", str(project)
-            )
-        else:
-            # Each folder a row that says its path.
-            expect(
-                menu.get_by_role("menuitem", name="project").locator(".choice-about")
-            ).to_have_text(str(project))
+        menu = page.get_by_role("menu", name="Folder")
+        # A chat app's folder menu: each folder one row by its name, its path said where it
+        # is pointed at, under no heading, and no daemon among them.
+        expect(menu.locator(".popover-head")).to_have_count(0)
+        expect(menu.locator("[data-daemon]")).to_have_count(0)
+        expect(menu.locator("[data-folder] .choice-about")).to_have_count(0)
+        expect(menu.get_by_role("menuitem", name="project")).to_have_attribute(
+            "data-tip", str(project)
+        )
         expect(menu.get_by_role("menuitem", name="Open folder…")).to_be_visible()
         menu.get_by_role("menuitem", name="No folder").click()
         expect(named).to_have_text("No folder")
@@ -484,8 +469,8 @@ def test_a_long_name_stays_inside_what_shows_it(
         assert page.evaluate("document.documentElement.scrollWidth") <= 390
         expect(page.locator("[data-hmz=workspace-picker]")).to_have_count(0)
         # What is cut short says itself in full on hover.
-        go(page, f"/new?workspace={at.resolve()}&flow=@local/{long}")
-        page.locator("[data-hmz=flow-picker] b").hover()
+        go(page, f"/new/chat?workspace={at.resolve()}&flow=@local/{long}")
+        page.locator("[data-hmz=flow] b").hover()
         expect(page.locator(".tip")).to_have_text(f"@local/{long}")
 
 
@@ -496,8 +481,8 @@ def test_a_flow_is_copied_into_the_folder_picked(
     """`Copy here` makes the flow picked the folder's own, picks the copy and says where it is."""
     write_flow(hmz.data() / "flows", "mine", _OWN)
     with served() as site, opened(site, engine=engine) as page:
-        go(page, f"/new?workspace={other}&flow=@user/mine")
-        picker = page.locator("[data-hmz=flow-picker]")
+        go(page, f"/new/chat?workspace={other}&flow=@user/mine")
+        picker = page.locator("[data-hmz=flow]")
         expect(picker.locator("b")).to_have_text("@user/mine")
         picker.click()
         page.get_by_role("menuitem", name=re.compile("^Copy here")).click()
@@ -511,7 +496,7 @@ def test_a_flow_is_copied_into_the_folder_picked(
         expect(page.locator("[data-hmz=flow-copy]")).to_have_count(0)
         page.keyboard.press("Escape")
         # Of no folder there is nowhere to copy one into.
-        go(page, "/new?scratch=1&flow=@user/mine")
+        go(page, "/new/chat?scratch=1&flow=@user/mine")
         expect(picker.locator("b")).to_have_text("@user/mine")
         picker.click()
         expect(page.get_by_role("menuitem", name="@user/mine")).to_be_visible()

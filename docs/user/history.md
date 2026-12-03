@@ -40,8 +40,8 @@ Click **More options** at the end of a row, or right-click the row.
 | **Pin** / **Unpin** | Keeps the row first, under **Pinned**. |
 | **Mark as unread** / **Mark as read** | Adds or removes the unread dot on the row. |
 | **Exomyth** | Opens the epic's trace. See [Trace a run with Exomyth](/user/tracing). |
-| **Resume** | Opens the **Resume epic** form, which starts a new epic from where this one stopped. Shown for a resumable epic that is not running and did not end as `Done`. See [Resume a run](/user/resuming). |
-| **New epic like it** | Opens **New epic** with the same flow and folder. |
+| **Resume** | Opens the **New session** page on this epic's flow, headed **Resume** and the epic's name, which starts a new epic from where this one stopped. Shown for a resumable epic that is not running and did not end as `Done`. See [Resume a run](/user/resuming). |
+| **New epic like it** | Opens **New session** with the same flow and folder. |
 | **Copy link**, **Copy task**, **Copy name** | Copies that value to the clipboard. |
 | **Export** | Saves the epic as a `.hmzepic` file. Hidden while the epic runs. See [Export and import a run](/user/export). |
 | **Upload** | Backs the epic up to its backup targets now. See [Back up to git](/user/backups). |
@@ -57,9 +57,9 @@ Click **Search** in the sidebar, or press <kbd>cmd+k</kbd> (<kbd>ctrl+k</kbd> on
 - Switch between **All**, **Chats** and **Epics** to choose what is listed.
 - Click **Filters** to show three filters: how it went (`All`, `Running`, `Done`, `Failed`, `Stopped`, `Unfinished`, each with a count), the folder (**All folders** until you pick one) and the flow (**All flows**). The **Chats** tab shows only the folder filter.
 - Point at a result or select it with the arrow keys to see its folder, flow, agents, spend, duration, sessions and `Resumable` above the footer.
-- Below the results, click **New chat** to start a chat or **Import** to load a `.hmzepic` file.
+- Below the results, click **New session** to start a chat or an epic, or **Import** to load a `.hmzepic` file.
 
-When nothing matches, Search says `Nothing is like that.` and offers **Clear filters**. It empties the search box and resets all three filters; the tab stays as it is. With nothing typed or filtered, an empty list offers **New chat** or **New epic** instead.
+When nothing matches, Search says `Nothing is like that.` and offers **Clear filters**. It empties the search box and resets all three filters; the tab stays as it is. With nothing typed or filtered, an empty list offers **New chat** or **New session** instead.
 
 ![Search finds no failed epic like refund, and offers Clear filters](/shots/user-history-search-none.svg)
 

@@ -81,7 +81,7 @@ An account you add for Claude Code works only where the agent runs on Linux. Tha
 
 ## 6. Open your project and chat
 
-1. Click **New chat** in the sidebar.
+1. Click **New session** in the sidebar.
 2. Click the folder chip under the message box and choose **Open folder…**.
 3. Type `~/shop` and click **Open**.
 
@@ -115,8 +115,8 @@ In `rlar`, an actor works on the task until a fresh reviewer marks it done. See 
 
 An epic is one recorded run of a flow.
 
-1. Click **New epic** in the sidebar. The flow defaults to `rlar`, and **Folder** is `shop`.
-2. Under **Agents**, the `actor` and `reviewer` roles already have agents assigned. Click an agent to change it.
+1. Click **New session** in the sidebar. **Folder** is `shop`; click the **Flow** picker and pick `rlar`. The **Flow setup** panel opens.
+2. In the panel, under **Agents**, the `actor` and `reviewer` roles already have agents assigned. Click an agent to change it.
 3. Under **Budget**, type `10` in **Time, min**. Every epic requires at least one limit; you can also set **Cost, $** and **Output tokens**.
 4. Type the task at the bottom and press <kbd>enter</kbd>:
 
@@ -124,7 +124,7 @@ An epic is one recorded run of a flow.
 Add a discount code to checkout
 ```
 
-![The New epic page: flow rlar, folder shop, an agent for actor and reviewer, a budget of 10 minutes, and the task typed](/shots/tutorials-first-task-desktop-new-epic.svg)
+![The New session page: flow rlar, folder shop, an agent for actor and reviewer, a budget of 10 minutes, and the task typed](/shots/tutorials-first-task-desktop-new-epic.svg)
 
 ## 9. Watch it run
 

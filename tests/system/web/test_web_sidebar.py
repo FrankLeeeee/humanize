@@ -353,7 +353,7 @@ def test_the_sidebar_is_laid_out_as_a_desktop_chat_apps(engine: str) -> None:
         # The entries: 258 by 32, 2px apart, 8px in, all drawn alike but the one the page is on.
         entries = side.locator(".side-nav a")
         assert [_box(one) for one in entries.all()] == [
-            (8, 48 + 34 * at, 258, 32) for at in range(4)
+            (8, 48 + 34 * at, 258, 32) for at in range(3)
         ]
         expect(entries.nth(0)).to_have_attribute("aria-current", "page")
         weights = {
@@ -379,20 +379,20 @@ def test_the_sidebar_is_laid_out_as_a_desktop_chat_apps(engine: str) -> None:
         # A heading as wide and as tall as a row, a chat's row 258 by 32 under it, rows 2px apart.
         group = side.locator("[data-hmz=workspace][data-path='/w']")
         head = group.locator(".side-folder")
-        assert _box(head) == (8, 202, 258, 32)
+        assert _box(head) == (8, 168, 258, 32)
         chats = group.locator("[data-hmz=epic][data-kind=chat]")
         # The two going first, then, past the flow's epic of two lines, the two that are not.
         assert [_box(one) for one in chats.all()] == [
-            (8, top, 258, 32) for top in (236, 270, 362, 396)
+            (8, top, 258, 32) for top in (202, 236, 328, 362)
         ]
         # What sorts the list and what starts a chat stand at the heading's end once pointed at.
         sort, add = head.locator(".side-sort"), head.locator(".side-add")
         expect(sort).to_have_css("opacity", "0")
         head.hover()
         expect(sort).to_have_css("opacity", "1")
-        assert _box(head.locator(".side-toggle")) == (8, 202, 206, 32)
-        assert _box(sort) == (214, 206, 24, 24)
-        assert _box(add) == (238, 206, 24, 24)
+        assert _box(head.locator(".side-toggle")) == (8, 168, 206, 32)
+        assert _box(sort) == (214, 172, 24, 24)
+        assert _box(add) == (238, 172, 24, 24)
         expect(add).to_have_attribute("aria-label", "New chat in w")
 
         # A chat says how it stands in a quiet word straight after its title, and no more:
@@ -439,7 +439,7 @@ def test_the_sidebar_is_laid_out_as_a_desktop_chat_apps(engine: str) -> None:
         expect(more).to_have_css("opacity", "0")
         chat.hover()
         expect(more).to_have_css("opacity", "1")
-        assert _box(more) == (238, 240, 24, 24)
+        assert _box(more) == (238, 206, 24, 24)
 
         # A flow's epic keeps what makes it another kind, on a first line as tall as a chat's.
         flow = group.locator(".side-item[data-epic=e1]")
@@ -783,8 +783,7 @@ def test_the_folders_are_rows_of_their_own_where_the_list_is_not_grouped_by_them
         empty.locator("[data-hmz=place]").click(button="right")
         labels = page.locator(".popover.context .choice-label")
         offered = [
-            "New chat here",
-            "New epic here",
+            "New session here",
             "Search here",
             "Copy path",
             "Workspace settings",
@@ -997,7 +996,7 @@ def test_the_drawer_on_a_phone_holds_the_focus_and_closes_by_escape(
         (
             "zh-Hans",
             {
-                "nav": ["新建聊天", "新建史诗", "搜索", "流程"],
+                "nav": ["新建会话", "搜索", "流程"],
                 "states": ["运行中", "等待输入", "已完成", "失败"],
                 "menu": ["分组方式", "排序方式", "显示"],
                 "about": ["文件夹", "最近更新"],
@@ -1010,7 +1009,7 @@ def test_the_drawer_on_a_phone_holds_the_focus_and_closes_by_escape(
         (
             "zh-Hant",
             {
-                "nav": ["新增聊天", "新增史詩", "搜尋", "流程"],
+                "nav": ["新增工作階段", "搜尋", "流程"],
                 "states": ["執行中", "等待輸入", "已完成", "失敗"],
                 "menu": ["分組方式", "排序方式", "顯示"],
                 "about": ["資料夾", "上次更新"],

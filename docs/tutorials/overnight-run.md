@@ -37,9 +37,9 @@ hmz
 
 The epic stops at the first limit it reaches, once the current turn finishes. Set both limits: a cost limit cannot stop a model without a list price, so the time limit backs it up.
 
-In the app, click **New epic**, pick the flow, and fill in `Cost, $` and `Time, min` under **Budget**. Eight hours is `480` minutes.
+In the app, click **New session**, pick the flow from the **Flow** picker, and fill in `Cost, $` and `Time, min` under **Budget** in the **Flow setup** panel. Eight hours is `480` minutes.
 
-![New epic in Humanize Desktop with a cost of 20 dollars and a time of 480 minutes](/shots/tutorials-overnight-run-app-budget.svg)
+![The Flow setup panel in Humanize Desktop with a cost of 20 dollars and a time of 480 minutes](/shots/tutorials-overnight-run-app-budget.svg)
 
 ## 2. Start the task
 

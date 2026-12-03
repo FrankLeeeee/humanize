@@ -4,7 +4,7 @@ export default {
   // sidebar.js: the title row, the entries, the list and its menus, and the daemon at its foot.
   'Resize sidebar': '调整侧边栏宽度',
   '{n} flows have a newer release': '{n} 个流程有新版本',
-  'Humanize, a new chat': 'Humanize，新建聊天',
+  'Humanize, a new session': 'Humanize，新建会话',
   'Hide sidebar': '隐藏侧边栏',
   'Forward': '前进',
   'Group by': '分组方式',
@@ -17,8 +17,7 @@ export default {
   'Nothing here yet': '暂无内容',
   'Show more': '显示更多',
   'This folder is no longer on this machine.': '此文件夹已不在这台机器上。',
-  'New chat here': '在此新建聊天',
-  'New epic here': '在此新建史诗',
+  'New session here': '在此新建会话',
   'Search here': '在此搜索',
   '{harness} session': '{harness} 会话',
   'Copy first message': '复制首条消息',

@@ -25,9 +25,9 @@ An epic stopped by its budget is recorded as stopped, not failed. All work done 
 
 ## In the app
 
-On the **New epic** page, fill in the **Budget** section. Enter **Cost, $** in dollars, **Time, min** in minutes, and **Output tokens** as a count. Leave a field empty for no limit of that kind. Untick **Cost graceful**, **Time graceful**, or **Tokens graceful** to cut a turn off at once when that limit is reached.
+On the **New session** page, pick a flow from the **Flow** picker and fill in the **Budget** section of the **Flow setup** panel. Enter **Cost, $** in dollars, **Time, min** in minutes, and **Output tokens** as a count. Leave a field empty for no limit of that kind. Untick **Cost graceful**, **Time graceful**, or **Tokens graceful** to cut a turn off at once when that limit is reached.
 
-![The Budget section of the New epic page: Cost, Time and Output tokens fields, and a graceful checkbox for each](/shots/user-budgets-form.svg)
+![The Budget section of the Flow setup panel: Cost, Time and Output tokens fields, and a graceful checkbox for each](/shots/user-budgets-form.svg)
 
 If you leave all three fields empty, the page displays `Set at least one limit of the budget.` and does not start the epic. The page remembers the last budget you gave the flow in this folder.
 

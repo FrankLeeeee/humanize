@@ -62,8 +62,8 @@ const FOLDERS = { workspace: 'setup', 'workspace-usage': 'usage', archived: 'arc
 /**
  * Where an address written before leads now, or '' for one that is as addresses are: a `daemon`
  * in its query, which once picked a daemon for one dialog alone, names the daemon the whole page
- * goes to; and a page of Settings that was a folder's is that folder's own dialog (Sections
- * 3.4.2.4.1 and 3.11.1.6 of protocol/web/web.md).
+ * goes to; a page of Settings that was a folder's is that folder's own dialog; and the form of
+ * a new epic, `new`, is the start form (Sections 3.4.2.4.1, 3.8.17 and 3.11.1.6 of protocol/web/web.md).
  *
  * @param {string[]} parts The parts of the address's path, after the daemon it names.
  * @param {URLSearchParams} query Its query.
@@ -73,9 +73,12 @@ export function movedTo(parts, query) {
   const on = said.get('daemon')
   said.delete('daemon')
   const folder = parts[0] === 'settings' && Object.hasOwn(FOLDERS, parts[1])
-  if (on === null && !folder) return ''
+  // The form a new epic had of its own is the start form, on the flow it named.
+  const start = parts.length === 1 && parts[0] === 'new'
+  if (on === null && !folder && !start) return ''
   const text = said.toString()
-  return hashOn(on || daemon(), `/${(folder ? ['workspace', FOLDERS[parts[1]]] : parts).map(encodeURIComponent).join('/')}${text ? `?${text}` : ''}`)
+  const to = folder ? ['workspace', FOLDERS[parts[1]]] : start ? ['new', 'chat'] : parts
+  return hashOn(on || daemon(), `/${to.map(encodeURIComponent).join('/')}${text ? `?${text}` : ''}`)
 }
 
 /** Tells `fn` the daemon the page switched to, each time it does, until what it returns is called. */

@@ -7,7 +7,7 @@ description: Start a chat with one coding agent, read its answers, stop a turn, 
 
 A chat is a conversation with one coding agent in one folder. It runs without a flow, a budget or extra setup. Each message you send starts the agent's next turn. You can run as many chats as you want alongside any running epic.
 
-![Humanize Desktop: New chat is clicked, a message is typed and sent, and the agent answers](/shots/user-chat-start.svg)
+![Humanize Desktop: New session is clicked, a message is typed and sent, and the agent answers](/shots/user-chat-start.svg)
 
 ## In the app
 
@@ -15,8 +15,9 @@ Humanize Desktop and the web page work the same way.
 
 ### Start a chat
 
-1. Click **New chat** in the sidebar, or press <kbd>⇧⌘O</kbd> (<kbd>ctrl+shift+O</kbd> on Windows and Linux).
-2. Type into **Message** and press <kbd>enter</kbd>. Press <kbd>shift+enter</kbd> to start a new line.
+1. Click **New session** in the sidebar, or press <kbd>⇧⌘O</kbd> (<kbd>ctrl+shift+O</kbd> on Windows and Linux).
+2. Leave the **Flow** picker at **None**. Picking a flow there starts an [epic](/user/epics) instead.
+3. Type into **Message** and press <kbd>enter</kbd>. Press <kbd>shift+enter</kbd> to start a new line.
 
 The chat opens and takes the first line of your message as its title.
 
@@ -31,12 +32,13 @@ Click the chips under the message box to configure the chat.
 | Chip | What it sets | More |
 | --- | --- | --- |
 | Folder (`shop`) | The folder for the chat. **No folder** gives the chat a directory of its own, kept until the chat is deleted. | [Environments](/user/environments) |
+| Flow (`None`) | **None** starts a chat; a flow starts an epic of it. | [Start an epic](/user/epics) |
 | Environment (`This computer`) | Where commands run and files live: the folder itself, a **New worktree**, or a saved runtime. | [Environments](/user/environments) |
 | Nous (`Claude Code Haiku 4.5 Default`) | The agent's harness, account, model and effort. Defaults to the last agent used in the folder. | [Nous](/user/nous) |
 | Permission (`Edit this folder`) | What the agent may touch: **Read only**, **Edit this folder** or **Full access**. | [Permissions](/user/permissions) |
 | Usage (the ring) | What this chat and folder have spent. | [Cost and usage](/user/usage) |
 
-Once a chat starts, it keeps the environment, nous, permission and usage chips under its box. The folder chip appears only on the new chat page. Between turns, pick another place from the environment chip to [move the chat](/user/environments). Pick another model or effort from the nous chip at any time, on an old chat too: see [Change the model or effort](/user/chat-input#change-the-model-or-effort).
+Once a chat starts, it keeps the flow picker and the environment, nous, permission and usage chips under its box. The flow picker says **None** and cannot be changed: a chat never becomes an epic. The folder picker appears only on the **New session** page. Between turns, pick another place from the environment chip to [move the chat](/user/environments). Pick another model or effort from the nous chip at any time, on an old chat too: see [Change the model or effort](/user/chat-input#change-the-model-or-effort).
 
 ### Read the chat
 
@@ -69,7 +71,7 @@ Press <kbd>enter</kbd> during a turn to send another message. The agent receives
 
 ### Answer a waiting chat
 
-Type a message to answer an agent that asks a question mid-turn. If the question offers options, they appear as buttons under it; click one to answer with it. Waiting chats also appear in the middle of the **New chat** page with their title and `Asked a question`. Click a row to open the chat, or click **Dismiss** to hide it until it asks again.
+Type a message to answer an agent that asks a question mid-turn. If the question offers options, they appear as buttons under it; click one to answer with it. Waiting chats also appear in the middle of the **New session** page with their title and `Asked a question`. Click a row to open the chat, or click **Dismiss** to hide it until it asks again.
 
 ### Resume a chat
 

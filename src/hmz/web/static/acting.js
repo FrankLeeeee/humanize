@@ -8,6 +8,7 @@ import { acting, fill, h, headline, icon, problem } from './dom.js'
 import { ask } from './held.js'
 import { t } from './i18n.js'
 import { chipSelect, composer } from './composer.js'
+import { fixedFlow } from './flow-picker.js'
 import { choice, menu, section, submenu } from './shell.js'
 import { line } from './transcript.js'
 import { questionCard } from './asking/card.js'
@@ -51,9 +52,10 @@ export function question(workspace, one, me, clients) {
  * who there is to say it to as that changes, so that a line being typed outlives every drawing
  * of the page around it. Given what the session is asked, a line typed while it is asked
  * something answers it, as a reply in a conversation does; and a session's line may be said
- * on another view of the run than the session's own.
+ * on another view of the run than the session's own. Beside it, the flow the run runs, which
+ * no line changes (Section 3.8.5.1 of protocol/web/web.md).
  */
-export function saying(workspace, session = '', { asked = () => null, to: into = session } = {}) {
+export function saying(workspace, session = '', { asked = () => null, to: into = session, flow = '' } = {}) {
   const to = h('select', { 'aria-label': t('Say it to') })
   const box = composer({
     placeholder: session ? t('Message {name}', { name: session.replace(/^outworlder:/, '') }) : t('Message the epic'),
@@ -62,7 +64,7 @@ export function saying(workspace, session = '', { asked = () => null, to: into =
       const one = asked()
       return one ? ask(workspace, 'answer', { question: one.question, text }) : ask(workspace, 'say', { text, to: into || to.value })
     },
-    tools: session ? [] : [chipSelect(t('To'), to)],
+    tools: [session ? null : chipSelect(t('To'), to), flow ? fixedFlow(flow) : null],
   })
   box.node.dataset.hmz = 'say'
   return {

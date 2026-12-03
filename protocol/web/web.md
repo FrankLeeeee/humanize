@@ -23,7 +23,7 @@ It is normative. It is cited by the tag [WEB].
   - [3.5. Workspaces and the epics list](#35-workspaces-and-the-epics-list)
   - [3.6. An epic](#36-an-epic)
   - [3.7. Exomyth](#37-exomyth)
-  - [3.8. A new epic](#38-a-new-epic)
+  - [3.8. A new session](#38-a-new-session)
   - [3.9. Flows](#39-flows)
   - [3.10. Search](#310-search)
   - [3.11. Settings](#311-settings)
@@ -112,7 +112,7 @@ draws at a given moment.
 
 **3.2.5** The **daemon bar** is the area at the foot of the sidebar that names the daemon shown.
 
-**3.2.6** A **view** is what the page draws beside the sidebar: a new epic, an epic, a session, a
+**3.2.6** A **view** is what the page draws beside the sidebar: the start form (Section 3.8), an epic, a session, a
 log, an Exomyth, the flows, or the Environments view of an epic (Section 3.17). A **dialog** is what the page draws over a view: search, download,
 settings, or the deleting of a chat.
 
@@ -149,7 +149,7 @@ web` printed.
 **3.3.4** The page MUST serve every workspace of the daemon shown, wherever `hmz web` was started.
 
 **3.3.5** The page MUST offer the workspace `hmz web` was started in (`/here`, Section 4.6) first
-wherever it offers a workspace of Local for a new epic, where that directory is still there.
+wherever it offers a workspace of Local on the start form, where that directory is still there.
 
 **3.3.5.1** The page MUST NOT open a form on, nor offer in a menu of workspaces, a workspace whose
 directory the daemon says is not there; a form the address names no workspace for MUST open on the first workspace
@@ -173,12 +173,12 @@ value of any account variable, and MUST NOT keep one.
 **3.4.1.1** The page MUST consist of a sidebar and, beside it, the current view.
 
 **3.4.1.2** The sidebar MUST show, from top to bottom: a title row (3.4.1.6), the entries
-`New chat`, `New epic`, `Search` and `Flows`, the chats and epics of the daemon shown as Section 3.5
+`New session`, `Search` and `Flows`, the chats and epics of the daemon shown as Section 3.5
 specifies, and a foot (3.4.1.8).
 
-**3.4.1.2.1** `New chat` MUST open a new chat (Section 3.8.18) and `New epic` a new epic of a flow
-(Section 3.8.1); the two MUST be separate entries, `New chat` the first. The Humanize mark MUST open
-a new chat.
+**3.4.1.2.1** `New session` MUST open the start form (Section 3.8.1), from which a chat and an epic
+of a flow are both started; the sidebar MUST NOT hold another entry that starts either. The
+Humanize mark MUST open the start form.
 
 **3.4.1.3** The `Flows` entry MUST show the number of installed flows that have a newer release, where at
 least one has.
@@ -198,7 +198,7 @@ forward through the addresses the page was on, as the browser's own do. In Human
 on macOS, outside full screen, the row MUST stand beside the window's traffic lights, `Hide sidebar`
 straight after them, and the mark MUST stand at the row's far end instead.
 
-**3.4.1.7** The four entries MUST be drawn alike, one row each; the entry of the view shown MUST be
+**3.4.1.7** The three entries MUST be drawn alike, one row each; the entry of the view shown MUST be
 marked, and no entry MUST be drawn heavier than another otherwise.
 
 **3.4.1.8** The foot MUST be one row: the daemon bar (Section 3.13) and, after it, `Settings`, which
@@ -216,7 +216,7 @@ MUST NOT size the sidebar. The page MUST remember the width in this browser.
 **3.4.2.1** Every view and every dialog MUST have an address that the user can keep and open again,
 and opening that address MUST draw the same view or dialog.
 
-**3.4.2.1.1** An address that names no view MUST open a new chat (Section 3.8.18).
+**3.4.2.1.1** An address that names no view MUST open the start form (Section 3.8.1).
 
 **3.4.2.2** Every address MUST name the daemon it belongs to; an address that names no daemon MUST
 belong to Local.
@@ -252,7 +252,7 @@ them MUST open as Section 3.4.2.1.1 states.
 
 **3.4.3.1** The keys of 3.4.3.1 in [`keys.yaml`](keys.yaml) MUST open `Search`.
 
-**3.4.3.2** The keys of 3.4.3.2 in [`keys.yaml`](keys.yaml) MUST open a new chat.
+**3.4.3.2** The keys of 3.4.3.2 in [`keys.yaml`](keys.yaml) MUST open the start form.
 
 **3.4.3.3** The keys of 3.4.3.3 in [`keys.yaml`](keys.yaml) MUST hide or show the sidebar.
 
@@ -387,7 +387,7 @@ lists, which is normative: a Playwright ARIA snapshot [PLAYWRIGHT-ARIA] of its r
 accessible names, matched partially, so that what the file lists is there in its order and
 what it does not list MAY be there too. The files are `epics-list.yaml` (the sidebar, Section
 3.5), `epic.yaml` (Section 3.6), `chat.yaml` (Section 3.6.6), `exomyth.yaml` (Section 3.7),
-`new-epic.yaml` (Section 3.8), `flows.yaml` (Section 3.9), `search.yaml` (Section 3.10),
+`new-session.yaml` (Section 3.8), `flows.yaml` (Section 3.9), `search.yaml` (Section 3.10),
 `settings.yaml` (Section 3.11) and `environments.yaml` (Section 3.17).
 
 ### 3.5. Workspaces and the epics list
@@ -399,13 +399,13 @@ MUST be drawn as a heading over its epics, saying its name, and MUST NOT be draw
 under it.
 
 **3.5.1.1** While its list is grouped otherwise, the sidebar MUST show the same workspaces as the
-rows of a last group, `Folders`: each row MUST open a new chat in its workspace and MUST offer the
+rows of a last group, `Folders`: each row MUST open the start form on its workspace and MUST offer the
 menu of a folder (3.5.7), bar folding it, by a right click and by `More options` at its end.
 
 **3.5.1.2** The epics and chats of no workspace, and those of every folderless workspace (the
 the daemon names folderless) together, MUST be listed as
 the last folder, `No folder`, which has no menu of a folder, whose `Group and sort` MUST offer
-`Workspace settings` as a folder's does (3.5.17) and whose `+` MUST open a new chat on
+`Workspace settings` as a folder's does (3.5.17) and whose `+` MUST open the start form on
 `No folder`; no folderless workspace MUST be shown as a folder of its own, by its name or its path,
 and wherever the page names the workspace of an epic or a chat by the last part of its path it
 MUST say `No folder` of a folderless one. Grouped by `Folder`, a list with no workspace and no epic to show MUST keep that
@@ -425,17 +425,17 @@ that starts a chat in it.
 remember which groups are folded in this browser.
 
 **3.5.6** The heading of each group MUST offer, at its end, `Group and sort` (3.5.17) and `+`, which
-opens a new chat: in that workspace, for a folder. The two MUST be shown where the heading is
+opens the start form: on that workspace, for a folder. The two MUST be shown where the heading is
 pointed at or holds the focus, and always where the device has nothing to point with.
 
-**3.5.7** The menu of a folder MUST offer: a new chat there, a new epic there, searching
+**3.5.7** The menu of a folder MUST offer: `New session here`, the start form on it, searching
 it, copying its
 path, folding or opening it, `Workspace settings`, which opens the dialog of Section 3.11.4 on that
 folder, `Usage`, which opens that dialog on its `Usage` (Section 3.11.2.12.1), and, where no epic
 ran there, forgetting it.
 
 **3.5.7.1** A folder whose directory is no longer there MUST say so by its name and in its menu,
-and MUST NOT offer a new chat there or a new epic there, neither in its menu nor by `+`
+and MUST NOT offer the start form on it, neither in its menu nor by `+`
 (3.5.6); as a row of `Folders` (3.5.1.1) it MUST open the search of what it holds. One that is
 gone and holds no epic and no chat MUST NOT be listed.
 
@@ -484,7 +484,7 @@ epics are expanded.
 
 **3.5.12** The menu of an epic MUST offer, in this order: open it, `Pin` or `Unpin` (3.5.18),
 `Mark as unread` or `Mark as read` (3.5.19), its Exomyth (not for a chat), resume it where it
-can be resumed, a new epic like it, copying its link, its task and its name, exporting it once it is
+can be resumed, a new epic like it -- the start form on its flow and its workspace --, copying its link, its task and its name, exporting it once it is
 no longer going (not for a chat), uploading it, and stopping it while a host is going with it (not
 for a chat). The menu of a chat MUST offer a new chat like it in place of a new epic, MUST call its
 task its first message and its name its ID, and MUST NOT say
@@ -734,7 +734,7 @@ Section 3.6.9 states.
 
 **3.6.4.3** The page MUST offer a box that sends a line to the epic, to one agent, to one session or
 to one person; a session MUST be marked as working while it
-has a turn open.
+has a turn open. The box MUST hold the epic's flow, switched off, as Section 3.8.5.1 states.
 
 **3.6.4.4** The page MUST offer `Stop`, which asks for confirmation and then stops the epic for every interface; while the epic unwinds, the page MUST offer to force it, which closes every session
 under its open turn.
@@ -844,7 +844,7 @@ carried on with. The page MUST NOT offer a permission that puts the assistant's 
 user's approval, which no chat has (Section 17.2.1 of [DAEMON-AGENTS]), and MUST NOT draw the chip for an
 Ai-chan conversation.
 
-**3.6.6.15** The box a chat is typed into -- under a chat, and on the form of a new chat -- MUST
+**3.6.6.15** The box a chat is typed into -- under a chat, and on the start form -- MUST
 hold, inside it, only an `Add` button at its left, what is typed, and at its right the button that
 sends. Every other control of the box MUST be a chip in one row under it, no taller than 24 CSS
 pixels and set in from the edges of the box: at the left of that row where the chat runs, and at
@@ -930,7 +930,7 @@ narrower MAY leave it to the chat's menu.
 that deleting it permanently removes the chat's record and the sessions kept with it, that this
 cannot be undone, and that a worktree the chat worked in is left on disk, and offers `Cancel` and
 `Delete`, the focus on `Cancel`. `Delete` there MUST delete the chat and close the
-dialog; where the chat deleted is the one in view, the page MUST then open a new chat in its place.
+dialog; where the chat deleted is the one in view, the page MUST then open the start form in its place.
 A refusal MUST be said in the dialog in the daemon's own sentence, and the dialog MUST stay open.
 `Cancel`, <kbd>Escape</kbd> and a deletion done MUST go back to what the dialog was opened over,
 another dialog included.
@@ -983,7 +983,7 @@ was started with, else to the default targets, and MUST answer with the targets 
 went.
 
 **3.6.7.6** The page MUST offer `Resume` only where the epic's flow can resume it, and MUST then
-open a new epic set up as that epic was started, in that epic's workspace.
+open the start form resuming it, as Section 3.8.16 states.
 
 **3.6.7.7** Where the page says how an epic ended, it MUST tell apart an epic refused before its
 flow was called (`Refused`), one ended by its budget (`Budget spent`), an error its flow raised
@@ -1244,18 +1244,19 @@ thousand spans.
 
 **3.7.11** The Exomyth of an epic still going MUST be read again while it is shown.
 
-### 3.8. A new epic
+### 3.8. A new session
 
-**3.8.1** `New epic` MUST open on the workspace `hmz web` was started in, as Section 3.3.5.1
-qualifies it, or on the workspace whose `+` the user pressed, and on the flow that workspace last
-ran.
+**3.8.1** The **start form** is the one view a chat and an epic of a flow are started from, headed
+`New session`. `New session` (Section 3.4.1.2.1) MUST open it on the workspace `hmz web` was
+started in, as Section 3.3.5.1 qualifies it, or on the workspace whose `+` the user pressed, with
+no flow picked.
 
 **3.8.2** The user MUST be able to pick any workspace the daemon shown serves, or to open one by its
 path with completion as it is typed, or to pick no workspace, `No folder`.
 
-**3.8.2.1** The form MUST offer that choice as `Folder`, a control naming the workspace picked,
-in `Environment` in the middle of the page (Section 3.8.24), and MUST NOT offer it under the box
-of Section 3.8.5 or in the bar over the form.
+**3.8.2.1** The form MUST offer that choice as `Folder`, the picker of Section 3.8.22 under the box of
+Section 3.8.5, whether or not a flow is picked, and MUST NOT offer it in the panel of Section 3.8.24
+or in the bar over the form.
 
 **3.8.2.2** The menu of that control MUST list the workspaces the daemon shown serves whose
 directories are there, each one row named by the last part of its path and saying its path,
@@ -1269,39 +1270,57 @@ refused with that sentence without asking the daemon, and a start the daemon ref
 directory is not there MUST be said with it too. The form MUST
 read the workspace again once its directory is back.
 
-**3.8.3** With `No folder` picked, the form MUST offer the flows and the set-up of the
-workspace `hmz web` was started in, and starting MUST start the epic in a new folderless workspace
-made for it alone, whose set-up MUST NOT be written down.
+**3.8.3** With `No folder` picked, the form MUST offer the flows and the set-up of the workspace
+`hmz web` was started in, and starting MUST start the chat or the epic in a new folderless
+workspace made for it alone, whose set-up MUST NOT be written down.
 
-**3.8.4** The user MUST be able to pick any flow on offer in that workspace.
+**3.8.4** The user MUST be able to pick any flow on offer in the workspace picked, or none. The form
+MUST offer that choice as `Flow`, a picker in the row under the box (Section 3.6.6.15), at its left after `Folder` (Section 3.8.22),
+saying `Flow:` and then the flow picked, as `Flow: None` where none is. Its menu MUST open over the picker and hold, in
+this order: `None`; the flows on offer there, under a heading for where each comes from; `Copy
+here` where Section 3.8.25 offers it; and `Open Flows`, which opens `Flows` (Section 3.9), the one
+page of every workspace, on its flowverses, where a flow is installed from. It MUST NOT offer a
+chat among its flows. Picking a flow from the menu MUST open the panel of Section 3.8.24, and
+picking `None` MUST take that panel away.
 
-**3.8.4.1** Where no flow is on offer there, the form MUST say so in the middle of the page, with
-`Open Flows`, which opens `Flows` (Section 3.9), the one page of every workspace, on its
-flowverses, where a flow is installed from; what picks the flow MUST offer the same, the form MUST then show of what a flow is set up with `Daemon` and
-`Environment` alone, and starting MUST be refused saying that a flow is installed first.
+**3.8.4.1** Where no flow is on offer there, the menu MUST say `No flow installed yet.` over `Open
+Flows`, and the form MUST start a chat.
 
-**3.8.5** The form MUST offer a box for the task; Enter in it MUST start the epic.
+**3.8.4.2** While the flows on offer in the workspace picked are being read, the menu MUST say
+`Reading flows…` in their place, and, opened then, MUST list them where it said it once they are
+read, staying open.
 
-**3.8.6** The form MUST show, in the middle of the page, what the flow is set up with, as that
-workspace last started it: `Daemon` first, the daemon that serves the page; then `Environment`,
-holding `Folder` (Section 3.8.2.1) and for each environment role an environment; then for each agent role an agent, the parameters, the
-budget, the backup targets, `Profile flow` and `Profile environment`. All of it MUST be in sight
-without a control being pressed: the form MUST NOT hold a control named `Options`, or any other
-that shows or hides what the flow is set up with.
+**3.8.5** The form MUST offer a box; Enter in it MUST start a chat (Section 3.8.18) where no flow is
+picked, and an epic of the flow picked, what is typed being its task, where one is. The box MAY be
+sent empty only while a flow is picked.
 
-**3.8.7** The form MUST NOT say what is set anywhere but where it is set: the row under the box
-MUST NOT name an agent, a role or the budget.
+**3.8.5.1** A chat MUST NOT be made an epic, nor an epic a chat, once it has started. The row under
+the box of a chat (Section 3.6.6.15) MUST hold, at its left and first, the `Flow` picker saying `None`, and the
+box of an epic that is going (Section 3.6.4.3) MUST hold the `Flow` picker saying the epic's flow; each MUST be
+switched off, MUST pick nothing, and MUST say `A session’s flow is fixed once it starts.` where it
+is pointed at.
+
+**3.8.6** The panel of Section 3.8.24 MUST show what the flow picked is for and, under it, what that
+flow is set up with, as that workspace last started it: first `Environment`, an environment for
+each environment role; then for each agent role an agent, the parameters, the budget, the backup
+targets, `Profile flow` and `Profile environment`. All of it MUST be in sight in that panel without
+a control in it being pressed: the panel MUST NOT hold a control named `Options`, or any other that
+shows or hides a part of what the flow is set up with.
+
+**3.8.7** The form MUST NOT say what a flow is set up with anywhere but in that panel: the row under
+the box MUST NOT name an agent of a flow, a role or the budget.
 
 **3.8.8** An agent MUST be set up a part at a time, as Section 4 of [CONCEPTS] specifies: a harness
 installed here that can fill the role; the account it runs as, this machine's own or one made, with
 a way to make one; a model known runnable as that account, asking the harness where none is known
 yet and accepting a typed model where it cannot say; and an effort that model takes.
 
-**3.8.8.1** Each agent role MUST be one row of the form, a row a role whatever the number of roles the flow has:
-the role's name at its left, saying `Optional` where the flow does not require it, and beside it
-the chip of Section 3.8.19, which MUST offer only the harnesses installed here that can fill that
-role and whose menu MUST open under the chip, aligned with its left edge. Where no harness
-installed here can fill the role the menu MUST say so.
+**3.8.8.1** Each agent role MUST be one row of the panel, a row a role whatever the number of roles
+the flow has: the role's name at its left, saying `Optional` where the flow does not require it,
+and beside it the chip of Section 3.8.19, which MUST offer only the harnesses installed here that
+can fill that role and whose menu MUST open under the chip, aligned with its left edge where the
+window has the room and inside the window where it has not. Where no
+harness installed here can fill the role the menu MUST say so.
 
 **3.8.9** An environment MUST be set up a part at a time, as Section 7 of [DAEMON] specifies: its
 backend, a runtime of that backend saved or made there, and its directory, completed as it is typed
@@ -1317,17 +1336,19 @@ another choice.
 **3.8.12** The form MUST NOT hold a `Save` button: what it holds MUST be written down without
 starting an epic by `Save setup` (Section 3.8.12.1) alone.
 
-**3.8.12.1** Over the box of Section 3.8.5, at its right, the form MUST hold `Save setup` while a
-flow is picked in a workspace that is not `No folder`; pressing it MUST call `flows.setup`
-(Section 14.4 of [METHODS]) with the workspace, the flow and what a start would send
-but `task` and `resume`, MUST then say `Setup saved.` for a moment, and MUST say a refusal
-over the box in the daemon's sentence. A required role with no agent or a budget with no limit
-MUST be refused as Section 3.8.14 states, without asking the daemon.
+**3.8.12.1** At the foot of the panel of Section 3.8.24 the form MUST hold `Save setup` while a flow
+is picked in a workspace that is not `No folder`; pressing it MUST call `flows.setup` (Section 14.4
+of [METHODS]) with the workspace, the flow and what a start would send but `task` and `resume`,
+MUST then say `Setup saved.` for a moment, and MUST say a refusal over the box in the daemon's
+sentence. A required role with no agent or a budget with no limit MUST be refused as Section 3.8.14
+states, without asking the daemon.
 
-**3.8.13** Starting an epic MUST write down what the form holds for that workspace, which is what the form next opens on there.
+**3.8.13** Starting an epic MUST write down what the form holds for that workspace, which is what
+the form next opens on there.
 
-**3.8.14** The form MUST refuse to start where a required role has no agent, or where no limit
-bounds what the epic spends, and MUST then put the focus where what is missing is set.
+**3.8.14** The form MUST refuse to start an epic where a required role has no agent, or where no
+limit bounds what the epic spends, and MUST then open the panel of Section 3.8.24 and put the focus
+where what is missing is set.
 
 **3.8.14.1** While a flow is picked, over the box of Section 3.8.5 at its left, the form MUST say
 the answer of `flows.check` (Section 14.8 of [METHODS]) to what a start would send but
@@ -1338,30 +1359,33 @@ or the daemon has no such method, and MUST NOT keep an epic from being started.
 
 **3.8.15** Once the epic starts, the page MUST go to it; for a chat, to its conversation.
 
-**3.8.16** Resuming an epic MUST open the form set up as that epic was started, in that epic's
-workspace.
+**3.8.16** Resuming an epic MUST open the form on that epic's flow, set up as that epic was started,
+in that epic's workspace, with its task in the box and the heading `Resume <name>`, `<name>` the
+epic's name. Picking another flow, or `None`, MUST give up the resuming, and the heading MUST then
+be `New session`.
 
-**3.8.17** A new chat and a new epic of a flow MUST each be a form of its own, at an address of its
-own, and neither form MUST offer a control that goes to the other; Section 3.8.1 to Section 3.8.16
-state the form of a new epic of a flow, which MUST NOT offer a chat among its flows.
+**3.8.17** A chat and an epic of a flow MUST be started from this one form, at the address
+`/new/chat{?workspace,scratch,agent,flow,resume}` of [`routes.yaml`](routes.yaml); the page MUST
+NOT offer another form that starts either.
 
-**3.8.18** The form of a new chat MUST take a workspace, or `No folder`, as Section 3.8.2 and
-Section 3.8.3 state; the assistant's agent, picked as Section 3.8.19 states, starting from the
-chat agent that workspace remembers (Section 17.1.5 of [DAEMON-AGENTS]); and the first message, Enter in its
-box starting the chat and the page going to its conversation.
+**3.8.18** With no flow picked, the form MUST start a chat: it MUST take a workspace, or `No
+folder`, as Section 3.8.2 and Section 3.8.3 state; the assistant's agent, picked as Section 3.8.19
+states, starting from the chat agent that workspace remembers (Section 17.1.5 of [DAEMON-AGENTS]);
+and the first message, Enter in its box starting the chat and the page going to its conversation.
 
-**3.8.18.1** The bar over the form of a new chat MUST NOT hold a control of the form's own.
+**3.8.18.1** The bar over the form MUST NOT hold a control of the form's own.
 
-**3.8.19** The form of a new chat MUST offer the assistant's agent as one chip under the box, at
-its right (Section 3.8.22), saying the harness, the model and the effort chosen -- `Default` where
-no effort is set -- each told from the next by the colour of its text; a virtual nous picked is
-said by its name. The chip MUST open the menu of Section 3.8.19.1. What is picked MUST
-come to what `-a` spells, as Section 3.8.10 states. The form MUST open with the chip on the agent
-its address names (`agent` of `/new/chat{?workspace,scratch,agent}` in [`routes.yaml`](routes.yaml)), as `-a`
-spells it; where the address names none, on the agent the workspace's settings name for a chat.
+**3.8.19** While no flow is picked, the form MUST offer the assistant's agent as one chip under the
+box, at its right (Section 3.8.22), saying the harness, the model and the effort chosen -- `Default`
+where no effort is set -- each told from the next by the colour of its text; a virtual nous picked
+is said by its name. The chip MUST open the menu of Section 3.8.19.1. What is picked MUST come to
+what `-a` spells, as Section 3.8.10 states. The form MUST open with the chip on the agent its
+address names (`agent` of `/new/chat{?workspace,scratch,agent,flow,resume}` in
+[`routes.yaml`](routes.yaml)), as `-a` spells it; where the address names none, on the agent the
+workspace's settings name for a chat.
 
-**3.8.19.1** Wherever the page has a nous picked -- a new chat's agent, each role of a new epic
-(Section 3.8.8.1), Ai-chan's nous (Section 3.16.3), and the nous a node of a virtual nous names
+**3.8.19.1** Wherever the page has a nous picked -- a new chat's agent, each role of a flow on the
+start form (Section 3.8.8.1), Ai-chan's nous (Section 3.16.3), and the nous a node of a virtual nous names
 (Section 3.11.2.6) -- it MUST be picked from this one menu, which MUST NOT list every nous in one list.
 The menu MUST hold, first and under the heading `Virtual`, every virtual nous of the daemon, each
 one row by its name, where there is any; and then, under the heading `Concrete` where a virtual
@@ -1381,29 +1405,32 @@ browser, where it still has them, and MUST open `Model`; picking an account MUST
 picking a model, an effort or a virtual nous MUST close the menu. Every row MUST be reachable and
 picked by the keyboard, and the menu MUST fit a window 320 CSS pixels wide.
 
-**3.8.20** The form of a new chat MUST hold the permission chip of Section 3.6.6.14 under the box,
-at its right after the chip of Section 3.8.19, on `Edit this folder` until the user picks another,
-and the chat MUST be started with the one picked. Its menu MUST be 308 CSS pixels wide where the
-window has the room, and MUST hold the three and what it says of them under no heading.
+**3.8.20** While no flow is picked, the form MUST hold the permission chip of Section 3.6.6.14 under
+the box, at its right after the chip of Section 3.8.19, on `Edit this folder` until the user picks
+another, and the chat MUST be started with the one picked. Its menu MUST be 308 CSS pixels wide
+where the window has the room, and MUST hold the three and what it says of them under no heading.
 
-**3.8.21** The form of a new chat MUST be drawn as a new session of a chat app is: a bar 44 CSS
-pixels high holding the heading `New chat` at its left; the box of Section 3.6.6.15 docked at the
-foot of the page, in the column a conversation is read in; and between them nothing but the list
-of Section 3.8.23. It MUST NOT draw a greeting, a mark, or a box in the middle of the page.
+**3.8.21** The form MUST be drawn as a new session of a chat app is: a bar 44 CSS pixels high
+holding the heading `New session`, or that of Section 3.8.16, at its left; the box of Section
+3.6.6.15 docked at the foot of the page, in the column a conversation is read in; between them
+nothing but the list of Section 3.8.23; and, while a flow is picked, the panel of Section 3.8.24
+beside them. It MUST NOT draw a greeting, a mark, or a box in the middle of the page.
 
-**3.8.22** The row under the box of the form of a new chat MUST hold, at its left, two chips and
-nothing else -- `Folder`, what the chat is of, and then `Environment`, where it works -- and at its
-right the chips of Section 3.8.19 and Section 3.8.20 and then `Usage`, drawn as the chip of
+**3.8.22** The row under the box of the form MUST hold, at its left, `Folder`, what the session is
+of; the `Flow` picker (Section 3.8.4); and then the `Setup` button while a flow is picked, and `Environment`, where a chat
+works, while none is; and nothing else. At its right it MUST hold, while no flow is picked, the
+chips of Section 3.8.19 and Section 3.8.20, and then, always, `Usage`, drawn as the chip of
 Section 3.6.6.17 is, which MUST open the popup of Section 3.6.6.17.1 with no chat's figures: what
 the workspace picked has used -- every workspace's where none is picked -- and the link to its
-`Usage` (Section 3.11.2.12.1), or to the daemon's (Section 3.11.2.12) where none is picked. `Folder` MUST name the workspace picked, and `No folder` where none is; it is
-the control of Section 3.8.2 on this form, and what Section 3.8.2.3 has that control say MUST be
-said on it. It MUST open a menu, under no heading, of `No folder` and then the workspaces the
-daemon shown serves whose directories are there, each one row named by the last part of its path and saying its path where
-it is pointed at, with the one picked marked, and after them `Open folder…`; the
-menu MUST open with the focus on the workspace picked. Neither chip, and neither menu, MUST name
-or offer a daemon: which hmz serves the page is the whole page's, picked at the foot of the
-sidebar (Section 3.4.2.4.1).
+`Usage` (Section 3.11.2.12.1), or to the daemon's (Section 3.11.2.12) where none is picked.
+The `Setup` button MUST open and shut the panel of Section 3.8.24 and MUST say whether it is open. `Folder`
+MUST name the workspace picked, and `No folder` where none is; it is the control of Section 3.8.2
+on this form, and what Section 3.8.2.3 has that control say MUST be said on it. It MUST open a
+menu, under no heading, of `No folder` and then the workspaces the daemon shown serves whose
+directories are there, each one row named by the last part of its path and saying its path where
+it is pointed at, with the one picked marked, and after them `Open folder…`; the menu MUST open
+with the focus on the workspace picked. No chip, and no menu, MUST name or offer a daemon: which
+hmz serves the page is the whole page's, picked at the foot of the sidebar (Section 3.4.2.4.1).
 
 **3.8.22.1** `New worktree` MUST be one of the places of the menu of `Environment` (Section
 3.8.22.3), after `This computer`; picked, the chat MUST be started in a new worktree. It MUST be drawn as switched off, MUST pick nothing, and MUST say why where
@@ -1436,7 +1463,7 @@ browses that machine's directories, with
 `Use this directory` and `Cancel`. A machine whose directories cannot be listed MUST say so in the
 browser in the daemon's own sentence, and the directory MUST still be taken as written.
 
-**3.8.23** The form of a new chat MUST list, in the middle of the page, in a list named `Next
+**3.8.23** The form MUST list, in the middle of the page, in a list named `Next
 steps` under no heading, each chat marked `asking` (Section 3.5.10) among the 200 newest chats of
 the daemon shown, in rows 32 CSS pixels high and at most 320 wide: a row MUST say `Asked a
 question` after the chat's title, MUST open its chat, and MUST hold, inside it at its right, a
@@ -1444,21 +1471,21 @@ button that dismisses it from the list in this browser until that chat asks some
 whether or not a host still holds the chat. Where no chat is listed the page MUST NOT draw the
 list.
 
-**3.8.24** The form of a new epic of a flow MUST be drawn in the frame of Section 3.8.21: the
-heading `New epic`, or `Resume epic`, in the bar with the flow of Section 3.8.4 beside it; what the
-flow is for and, under it, what it is set up with (Section 3.8.6) in the middle of the page; and
-the box of Section 3.8.5 docked at the foot, holding only the `Add` button of Section 3.6.6.16,
-what is typed and the button that sends. The row under that box MUST hold nothing, neither at its
-left nor at its right. The form MUST NOT name or offer a daemon, in a part, a row, a chip or a
-menu: the epic is of the daemon shown, which the foot of the sidebar says and picks (Section
-3.4.2.4.1). `Environment` MUST be the first part of what the flow is set up with, shown whatever
-flow is picked and where none is: a row `Folder`, the control of
-Section 3.8.2.1; and then a row for each environment role of the flow picked, named by the role,
-whose directory on this machine, while none is typed, MUST say the workspace picked, where such a
-role left blank works. The menu of `Folder` MUST open under its control.
+**3.8.24** While a flow is picked, the form MUST hold a panel beside it, `Flow setup`, drawn as the
+panel beside a chat is (Section 3.6.6.19): the bar running over both, the panel at the right of
+the page's middle and its box, and over the view on a screen as narrow as a phone's. The panel
+MUST hold what Section 3.8.6 states and, at its foot, `Save setup` (Section 3.8.12.1).
+`Environment` MUST be the first part of what the flow is set up with, where the flow picked has an
+environment role, and MUST NOT be drawn where it has none: a row for each environment role of the
+flow picked, named by the role, whose directory on this machine, while none is typed,
+MUST say the workspace picked, where such a role left blank works. The panel MUST be open or shut
+as this browser last left it where the address names the flow, MUST open where the flow is picked
+from the menu of the `Flow` picker, and MUST NOT be drawn while no flow is picked. The form MUST NOT name or
+offer a daemon, in a part, a row, a chip or a menu: the epic is of the daemon shown, which the
+foot of the sidebar says and picks (Section 3.4.2.4.1).
 
-**3.8.25** The menu of the flow of Section 3.8.4 MUST hold, after the flows it lists, `Copy here`
-while the form is `New epic`, a flow is picked that is not one of the workspace's own flows and a
+**3.8.25** The menu of the `Flow` picker (Section 3.8.4) MUST hold, after the flows it lists, `Copy here`
+while the form resumes no epic, a flow is picked that is not one of the workspace's own flows and a
 workspace whose directory is there is picked, and MUST NOT hold it otherwise. `Copy here` MUST copy
 the flow picked into the workspace's own flows as Section 14.4.3 of [METHODS] specifies. A copy made
 MUST be picked, set up as the form was where all the form holds is valid, and the form MUST say over
@@ -1549,7 +1576,7 @@ when it began. How it stands MUST be said in the words its row in the sidebar sa
 3.5.15 for a chat, which says nothing between turns, and `Awaiting input` in words while it
 waits on the user), there and wherever else `Search` says it.
 What was found MUST stand under a quiet heading, `Recents` where nothing narrows the list and
-`Results` otherwise, with which of the number found are listed; under it MUST stand `Actions`: `New chat`
+`Results` otherwise, with which of the number found are listed; under it MUST stand `Actions`: `New session`
 and `Import`, which MUST stay in sight whatever the number found.
 
 **3.10.8** One line of what was found or of `Actions` MUST be the one moved to: the first as the
@@ -1994,7 +2021,7 @@ about: its epic on its daemon, or its chat, at `#/chats/<id>`.
 
 ### 3.16. Ai-chan
 
-**3.16.1** Every view of the page, the view of a chat and the form of a new chat among them, MUST
+**3.16.1** Every view of the page, the view of a chat and the start form among them, MUST
 offer, at the end of its bar, a button drawn as Ai-chan's avatar, the file `ai-chan/avatar.webp`
 among the page's files (Section 4.5.3), that opens and closes the **Ai-chan drawer** beside the
 view. The drawer MUST stay open, as it was, while the user goes from view to view of one daemon,

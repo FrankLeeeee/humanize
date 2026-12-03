@@ -43,7 +43,7 @@ On `claude`, `ultracode` runs at `xhigh` and tells Claude Code to orchestrate it
 
 ## In the app
 
-1. Click the agent chip under the message box of a new chat, on a role of the **New epic** page, or wherever you choose a nous.
+1. Click the agent chip under the message box of a new chat, on a role in the **Flow setup** panel, or wherever you choose a nous.
 2. Click **Effort**, then select an effort from the list of **Default** and the model's supported values. Models that take no effort hide the **Effort** level.
 
 ![The Effort level of the chip: Default, Ultracode, High, Medium, Low](/shots/user-efforts-levels.svg)

@@ -1,5 +1,5 @@
 // The sidebar, as Claude's desktop app keeps its own: a title row that hides it and steps back and
-// forward, a new chat, a new epic, finding one, the flows, and the chats and epics of this machine
+// forward, a new session -- a chat, or an epic of a flow -- finding one, the flows, and the chats and epics of this machine
 // in groups -- by folder, by date or as one, as `Group and sort` says -- each a row of its title
 // and how it stands, with a menu at its end; a flow's epic opens out into its agents, and each
 // agent into the sessions it opened, and a chat, its one conversation, opens into nothing. The
@@ -172,7 +172,7 @@ export function mountSidebar(root, context, where) {
         'div',
         { class: 'side-top' },
         // The mark first, then what a desktop app's title row holds, in its order.
-        h('a', { class: 'brand', href: hash('/new/chat'), 'data-nav': 'new/chat', 'aria-label': t('Humanize, a new chat') }, brandMark(), h('strong', {}, 'humanize')),
+        h('a', { class: 'brand', href: hash('/new/chat'), 'data-nav': 'new/chat', 'aria-label': t('Humanize, a new session') }, brandMark(), h('strong', {}, 'humanize')),
         iconButton('sidebar', t('Hide sidebar'), { class: 'side-fold', onclick: () => toggleSidebar(false), 'aria-controls': 'sidebar' }),
         iconButton('back', t('Back@@history'), { class: 'side-back', 'data-hmz': 'back', onclick: () => history.back() }),
         iconButton('forward', t('Forward'), { class: 'side-forward', 'data-hmz': 'forward', onclick: () => history.forward() }),
@@ -181,9 +181,8 @@ export function mountSidebar(root, context, where) {
     h(
       'div',
       { class: 'side-nav' },
-      // A new chat first, as a chat app's sidebar begins; a new epic of a flow apart from it.
-      h('a', { href: hash('/new/chat'), 'data-nav': 'new/chat', 'aria-keyshortcuts': pressed('chat') }, icon('compose'), h('span', {}, t('New chat')), keys('chat')),
-      h('a', { href: hash('/new'), 'data-nav': 'new' }, icon('epic'), h('span', {}, t('New epic'))),
+      // A new session first, as a chat app's sidebar begins: a chat, or an epic of a flow picked under its box.
+      h('a', { href: hash('/new/chat'), 'data-nav': 'new/chat', 'aria-keyshortcuts': pressed('chat') }, icon('compose'), h('span', {}, t('New session')), keys('chat')),
       h('a', { href: hash('/search'), 'data-nav': 'search', 'aria-keyshortcuts': pressed('search') }, icon('search'), h('span', {}, t('Search')), keys('search')),
       h('a', { href: hash('/flows'), 'data-nav': 'flows' }, icon('flows'), h('span', {}, t('Flows')), updates),
     ),
@@ -560,8 +559,7 @@ export function mountSidebar(root, context, where) {
       { head: path, path: true },
       // Under its path, which is cut short from its start: said whole.
       lost ? { head: t('This folder is no longer on this machine.') } : null,
-      lost ? null : { label: t('New chat here'), glyph: 'thread', href: hash(`/new/chat?workspace=${at}`) },
-      lost ? null : { label: t('New epic here'), glyph: 'new', href: hash(`/new?workspace=${at}`) },
+      lost ? null : { label: t('New session here'), glyph: 'thread', href: hash(`/new/chat?workspace=${at}`) },
       { label: t('Search here'), glyph: 'search', href: hash(`/search?workspace=${at}`) },
       '-',
       { label: t('Copy path'), glyph: 'copy', act: () => copy(path, t('Path copied')) },
@@ -887,10 +885,10 @@ export function epicMenu(run, { rename = null } = {}) {
     acts.rename,
     '-',
     chat ? null : { label: t('Exomyth'), glyph: 'chart', href: `${base}/exomyth` },
-    resumes ? { label: t('Resume'), glyph: 'resume', href: hash(`/new?flow=${encodeURIComponent(run.flow)}&resume=${encodeURIComponent(run.name)}&workspace=${encodeURIComponent(run.workspace)}`) } : null,
+    resumes ? { label: t('Resume'), glyph: 'resume', href: hash(`/new/chat?flow=${encodeURIComponent(run.flow)}&resume=${encodeURIComponent(run.name)}&workspace=${encodeURIComponent(run.workspace)}`) } : null,
     chat
       ? { label: said.like, glyph: 'thread', href: hash(`/new/chat?${new URLSearchParams(given({ workspace: run.workspace, agent: assistant }))}`) }
-      : { label: said.like, glyph: 'new', href: hash(`/new?flow=${encodeURIComponent(run.flow)}&workspace=${encodeURIComponent(run.workspace)}`) },
+      : { label: said.like, glyph: 'new', href: hash(`/new/chat?flow=${encodeURIComponent(run.flow)}&workspace=${encodeURIComponent(run.workspace)}`) },
     acts.fork,
     '-',
     { label: t('Copy link'), glyph: 'link', act: () => copy(`${location.origin}/${base}`, t('Link copied')) },

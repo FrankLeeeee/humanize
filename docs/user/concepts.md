@@ -42,9 +42,9 @@ Humanize is infrastructure for running flows, not a flow itself: a flow is a pro
 
 ## In the app
 
-Click **New epic** in Humanize Desktop or the browser page (`hmz web`) to see these terms on one form.
+Click **New session** in Humanize Desktop or the browser page (`hmz web`) and pick a flow from the **Flow** picker to see these terms in its **Flow setup** panel.
 
-![The New epic form in Humanize Desktop for the flow rlar, with the nous menu of the actor role open on Harness, Account, Model and Effort](/shots/user-concepts-app.svg)
+![The Flow setup panel in Humanize Desktop for the flow rlar, with the nous menu of the actor role open on Harness, Account, Model and Effort](/shots/user-concepts-app.svg)
 
 *A flow, its two agent roles, and the four parts of a nous.*
 

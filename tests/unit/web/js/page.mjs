@@ -38,9 +38,12 @@ class El extends EventTarget {
   }
   get classList() {
     const has = () => (this.attributes.class || '').split(' ').filter(Boolean)
+    const set = (names) => this.setAttribute('class', names.join(' '))
     return {
       contains: (name) => has().includes(name),
-      add: (...names) => this.setAttribute('class', [...new Set([...has(), ...names])].join(' ')),
+      add: (...names) => set([...new Set([...has(), ...names])]),
+      remove: (...names) => set(has().filter((one) => !names.includes(one))),
+      toggle: (name, on = !has().includes(name)) => (set(on ? [...new Set([...has(), name])] : has().filter((one) => one !== name)), on),
     }
   }
   append(...kids) {

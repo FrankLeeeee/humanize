@@ -1,7 +1,7 @@
 /* The desk a chat is typed at, as a chat app's session keeps it: a box docked at the foot of the
    page holding only the Add button, what is typed and the button that sends, and under it a row
    of quiet chips -- where it runs at the left, how it runs at the right. A new chat and a new
-   epic stand in the same frame: a plain heading in the bar, the page's middle, the desk. Every
+   epic start from one form in that frame: a plain heading in the bar, the page's middle, the desk. Every
    colour and size is a token of style.css; the sizes are a chat app's (protocol/web/web.md, 3.6.6.15). */
 
 /* ------------------------------------------------------------------ the box and its row */
@@ -182,15 +182,14 @@
   flex: none;
 }
 
-/* A new epic may be started with nothing typed: its button is green from the first. */
-[data-hmz='new-epic'] .composer-desk .composer-box .send:not(:disabled, .stop) {
+/* With a flow picked, an epic may be started with nothing typed: its button is green from the first. */
+.composer-desk.starts-epic .composer-box .send:not(:disabled, .stop) {
   background: var(--green);
   color: var(--on-fill);
 }
 
-/* The middle of the page: empty, but for what waits on the person -- or, for an epic, what its
-   flow is for and how it is set up. It ends short of the box under it: what is scrolled in it is
-   cut on the page, not on the box's edge. */
+/* The middle of the page: empty, but for what waits on the person. It ends short of the box
+   under it: what is scrolled in it is cut on the page, not on the box's edge. */
 .desk-body {
   flex: 1;
   min-height: 0;
@@ -200,21 +199,93 @@
   padding: var(--space-24) var(--gutter);
 }
 
-.desk-column {
-  width: min(100%, var(--column));
-  margin: 0 auto;
-  align-self: start;
+/* ------------------------------------------------------------------ the panel of a flow's set-up */
+
+/* The start form keeps the panel of the flow picked beside it as a chat keeps its pane: the bar
+   runs over both, the page's middle and its box at the left, the panel at the right. On a phone
+   the panel is a sheet over the view, as every panel is there. */
+.view-session {
+  display: grid;
+  grid-template-columns: minmax(min(360px, 100% - 280px), 1fr) minmax(0, auto);
+  grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
-.desk-column .greeting-about {
-  margin: 0;
+.view-session > .bar {
+  grid-area: 1 / 1 / 2 / -1;
 }
 
-.desk-column .options {
-  margin-bottom: var(--space-8);
+.view-session > .desk-body {
+  grid-area: 2 / 1;
 }
 
-/* ------------------------------------------------------------------ how a new epic is set up */
+.view-session > .dock {
+  grid-area: 3 / 1;
+}
+
+.view-session > .inspector {
+  grid-area: 2 / 2 / 4 / 3;
+}
+
+@media (max-width: 860px) {
+  .view-session {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* What the flow is for and how it is set up scrolls; `Save setup` stays at the panel's foot. */
+.setup-pane {
+  padding-top: var(--space-16);
+}
+
+.setup-pane .greeting-about {
+  margin: 0 0 var(--space-16);
+}
+
+.setup-foot {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-8) var(--gutter);
+  border-top: var(--border);
+}
+
+.setup-foot:has(> [hidden]:only-child) {
+  display: none;
+}
+
+/* `Setup` says whether the panel is open, as a pane's button on a chat's bar does. */
+.setup-toggle[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--hover);
+}
+
+/* The flow of a session begun names what it runs and picks nothing. */
+.flow-picker-btn[aria-disabled='true'] {
+  cursor: default;
+}
+
+/* A flow's name has nowhere to break: cut short on the picker, and said whole where it is pointed at. */
+.flow-picker-btn .chip-value {
+  display: flex;
+  max-width: min(40ch, 50vw);
+  white-space: pre;
+}
+
+/* What it picks, `Flow`, said before what is picked in the quieter ink of the picker's other parts. */
+.flow-picker-btn .chip-part {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.flow-picker-btn .chip-value > b {
+  min-width: 2ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: inherit;
+}
+
+/* ------------------------------------------------------------------ how a flow is set up */
 
 /* Which hmz serves it stands first, where it works next, whatever flow is picked; the rest of
    what the flow is set up with under them, a line between every two of its parts. */
@@ -223,6 +294,17 @@
   margin-top: var(--space-16);
   padding-top: var(--space-16);
   border-top: var(--border);
+}
+
+/* With no environment role to set, what the flow is set up with starts the panel: no line over it. */
+.options > .option-group[hidden] + .form {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.options > .form > .option-group:first-child {
+  margin-top: 0;
 }
 
 /* What a name picks, a row a name: the names in one column, as wide in every part of the set-up,
@@ -275,37 +357,6 @@
   min-width: 0;
   max-width: 100%;
   margin: 0;
-}
-
-/* The folder is picked from a chip, as the daemon over it and a nous under it are. */
-.setup-row .flow-picker {
-  height: var(--control-h-xs);
-  gap: var(--space-4);
-  padding: 0 var(--space-6);
-  border-radius: var(--radius-sm);
-  font: 400 var(--text-md) / 20px var(--sans);
-  color: var(--ink-2);
-}
-
-.setup-row .flow-picker b {
-  max-width: min(40ch, 60vw);
-  font: inherit;
-}
-
-.setup-row .flow-picker .icon {
-  width: var(--icon-sm);
-  height: var(--icon-sm);
-}
-
-.setup-row .flow-picker .icon-down {
-  width: 12px;
-  height: 12px;
-  color: var(--ink-3);
-}
-
-.setup-row .flow-picker.gone,
-.setup-row .flow-picker.gone b {
-  color: var(--budget-ink);
 }
 
 /* An environment role is picked a part at a time, each part under its own name: the role's
@@ -440,8 +491,8 @@
   }
 }
 
-/* Over the box of a new epic, by Start: what the daemon says of the epic as it is set up, at the
-   left, and `Save setup` at the right; nothing at all where there is neither. */
+/* Over the box of the start form, with a flow picked: what the daemon says of the epic as it is
+   set up, at the left; nothing at all where it says nothing. */
 .new-check {
   display: flex;
   align-items: center;
@@ -452,7 +503,7 @@
   padding: 0 var(--space-12);
 }
 
-.new-check:not(:has(> .new-check-said:not(:empty), > button:not([hidden]))) {
+.new-check:not(:has(> .new-check-said:not(:empty))) {
   display: none;
 }
 
@@ -465,9 +516,4 @@
 .new-check-said .error,
 .new-check-said .note {
   margin: 0;
-}
-
-.new-check > button {
-  flex: none;
-  margin-left: auto;
 }

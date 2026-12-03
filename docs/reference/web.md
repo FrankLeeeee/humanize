@@ -15,14 +15,13 @@ Bookmark, share, or open any view or dialog using the part of the URL after `#`.
 
 An address names its daemon first, as `#/@<daemon>/<view>`. An address with no `@<daemon>` belongs to Local; `#/@gpu/flows` opens the Flows view of the `gpu` daemon. Every link the page draws keeps the current `@<daemon>`. Opening an address for another daemon redraws the sidebar and view for that daemon.
 
-An empty address opens `#/new/chat`. An unrecognized first word opens `#/new`. Each path segment is URL-encoded on its own, so a `/` inside a name becomes `%2F`. Views write their options into the query string as you change them without adding entries to the browser history.
+An empty address, and an unrecognized first word, open `#/new/chat`. An old `#/new` address of the former new epic form opens `#/new/chat` with the same query. Each path segment is URL-encoded on its own, so a `/` inside a name becomes `%2F`. Views write their options into the query string as you change them without adding entries to the browser history.
 
 ### Views
 
 | Address | Opens |
 | --- | --- |
-| `#/new/chat` | A new chat. Query: `workspace` (the folder), `scratch=1` (no folder), `agent` (the agent spec the nous picker starts on). |
-| `#/new` | The new epic form. Query: `workspace`, `scratch=1`, `flow` (the flow picked), `resume` (the name of the epic to resume). |
+| `#/new/chat` | The **New session** page, which starts a chat or, with a flow picked, an epic. Query: `workspace` (the folder), `scratch=1` (no folder), `agent` (the agent spec the nous picker starts on), `flow` (the flow picked; none starts a chat), `resume` (the name of the epic to resume). |
 | `#/chats/<id>` | One chat. |
 | `#/epics/<name>` | One epic, running or ended, as a graph or a list of its agents. |
 | `#/epics/<name>/agents/<agent>` | The same epic with that agent picked out. |
@@ -37,7 +36,7 @@ An empty address opens `#/new/chat`. An unrecognized first word opens `#/new`. E
 
 ### Dialogs
 
-Open a dialog address to draw the dialog over the current view. Closing it returns to that view and leaves the browser history unchanged. Opening a dialog address directly draws a new chat underneath it.
+Open a dialog address to draw the dialog over the current view. Closing it returns to that view and leaves the browser history unchanged. Opening a dialog address directly draws the **New session** page underneath it.
 
 | Address | Opens |
 | --- | --- |
@@ -57,7 +56,7 @@ Use these shortcuts on any view. Either <kbd>cmd</kbd> or <kbd>ctrl</kbd> works 
 | Keys | Does |
 | --- | --- |
 | <kbd>cmd+k</kbd> or <kbd>ctrl+k</kbd> | Opens Search. |
-| <kbd>cmd+shift+o</kbd> or <kbd>ctrl+shift+o</kbd> | Opens a new chat. |
+| <kbd>cmd+shift+o</kbd> or <kbd>ctrl+shift+o</kbd> | Opens the **New session** page. |
 | <kbd>cmd+.</kbd> or <kbd>ctrl+.</kbd> | Hides or shows the sidebar. |
 | <kbd>esc</kbd> | Closes the first of these that is open: a menu, the dialog, the sidebar drawer on a narrow window, the side panel over the view on a narrow window. Pressed inside the Ai-chan drawer, it closes the drawer. |
 | <kbd>tab</kbd> and <kbd>shift+tab</kbd> | Inside a dialog, move between its controls and never leave it. |
@@ -86,7 +85,8 @@ The page stores its layout, appearance, and remote daemons in the browser, never
 | `hmz-unread` | The chats and epics marked unread, by daemon. |
 | `hmz-opened` | The epics opened out into agents in the sidebar (the last 40). |
 | `hmz-shut` | The folded groups of the sidebar (the last 60). |
-| `hmz-next-dismissed` | The waiting chats dismissed from the new chat page. |
+| `hmz-next-dismissed` | The waiting chats dismissed from the **New session** page. |
+| `hmz-flow-panel` | Whether the **Flow setup** panel of the **New session** page was left open or shut. |
 | `hmz-panel` | Whether the side panel of an epic is open. |
 | `hmz-chat-panel` | Whether the side panel of a chat is open. |
 | `hmz-shape` | `list` when an epic's agents are drawn as a list. Absent for the graph. |

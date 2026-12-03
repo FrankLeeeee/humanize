@@ -136,7 +136,7 @@ Wrap a turn in `asyncio.timeout` and catch `TimeoutError` to give up after a set
 
 ### In the app
 
-Start the flow from **New epic**. The agent's node in the graph draws one bar per session under **every session**, and the sidebar lists each session under the agent. The **Epic** pane shows each session's environment.
+Start the flow from **New session**, picking it from the **Flow** picker. The agent's node in the graph draws one bar per session under **every session**, and the sidebar lists each session under the agent. The **Epic** pane shows each session's environment.
 
 ![The epic page in Humanize Desktop: one agent node with three session bars running at once](/shots/builder-async-app.svg)
 

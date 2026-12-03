@@ -137,7 +137,7 @@ def test_the_daemon_shown_is_the_one_read_and_written_and_is_switched_under_daem
         page.keyboard.press("Escape")
         expect(page.locator("[data-hmz=dialog-settings]")).to_have_count(0)
         expect(page.locator("[data-hmz=daemon-name]")).to_have_text("gpu")
-        expect(page.locator("div[data-hmz=new-chat]")).to_be_visible()
+        expect(page.locator("div[data-hmz=new-session]")).to_be_visible()
         assert "#/@gpu/new/chat" in page.url
 
         # An address that names a daemon in its query is that daemon's page as a whole.

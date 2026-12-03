@@ -1,15 +1,17 @@
-// Simplified Chinese, `ask`: the texts of views/new, views/flows, views/harness, asking/*, natives.
+// Simplified Chinese, `ask`: the texts of views/newsession, views/flowsetup, views/flows, views/harness, asking/*, natives.
 
 export default {
-  // views/new.js
+  // views/newsession.js, views/flowsetup.js
   'Copy here': '复制到此处',
   'copies the flow into this workspace to edit it': '将流程复制到此工作区以便编辑',
   'Copied to {path}; edit it there, and {name} now names the copy.': '已复制到 {path}；请在那里编辑，{name} 现在指向这份副本。',
   'Describe the task': '描述任务',
-  'Resume epic': '继续史诗',
+  'Resume {name}': '继续 {name}',
+  'Flow setup': '流程配置',
+  'Reading flows…': '正在读取流程…',
+  'starts a chat': '开始聊天',
   'Open Flows': '前往流程页',
   'No flow installed yet.': '尚未安装流程。',
-  ' A new epic runs a flow. Install one from Flows, then start it here.': '史诗须依流程运行。请先在“流程”页安装，再回到这里启动。',
   'Picks up {name}, carrying on from where it stopped.': '接续 {name}，从它停下的地方继续。',
   'What should {name} do?': '要让 {name} 做什么？',
   'skills: {names}': '技能：{names}',
@@ -21,7 +23,6 @@ export default {
   'At least one limit.': '至少设置一项上限。',
   'Profile flow': '分析流程性能',
   'Profile environment': '分析环境性能',
-  'Install a flow first, from Flows.': '请先在“流程”页安装一个流程。',
   'Pick a flow first.': '请先选择一个流程。',
   'Save setup': '保存配置',
   'Setup saved.': '配置已保存。',

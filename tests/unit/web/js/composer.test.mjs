@@ -82,3 +82,22 @@ test('closed by a key, what a box offers opens again with what is typed next, an
   assert.equal(made.list.hidden, true)
   made.node.remove()
 })
+
+/** Sends a box as Enter does, and waits for what sending did. */
+async function sent(made) {
+  made.node.dispatchEvent(new Event('submit'))
+  await new Promise((done) => setTimeout(done, 0))
+}
+
+test('a box that may be sent empty only while its view says so sends nothing typed then alone', async () => {
+  const sends = []
+  let may = false
+  const made = composer({ placeholder: 'Message', label: 'Message', empty: () => may, submit: async (text) => sends.push(text) })
+  body.append(made.node)
+  await sent(made)
+  assert.deepEqual(sends, [])
+  may = true
+  await sent(made)
+  assert.deepEqual(sends, [''])
+  made.node.remove()
+})

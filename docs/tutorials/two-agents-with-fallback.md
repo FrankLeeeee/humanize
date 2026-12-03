@@ -53,8 +53,8 @@ Each use node runs the turn on one nous. An edge routes the turn when its node f
 
 The `rlar` flow has two roles: `actor` does the work and `reviewer` checks it.
 
-1. Click **New epic** and choose the flow `rlar`.
-2. Under **Agents**, click the chip of `actor`. Under **Virtual**, pick `careful`.
+1. Click **New session** and choose the flow `rlar` from the **Flow** picker.
+2. In the **Flow setup** panel, under **Agents**, click the chip of `actor`. Under **Virtual**, pick `careful`.
 
 ![The chip menu of the actor role: careful is listed under Virtual, above Harness, Model and Effort](/shots/tutorials-two-agents-with-fallback-pick.svg)
 
@@ -62,7 +62,7 @@ The `rlar` flow has two roles: `actor` does the work and `reviewer` checks it.
 4. Under **Budget**, type `5` in **Cost, $**.
 5. Type the task and press <kbd>enter</kbd>.
 
-![The New epic form: actor is careful, reviewer is Claude Code Haiku 4.5 High, the cost limit is 5 dollars](/shots/tutorials-two-agents-with-fallback-roles.svg)
+![The Flow setup panel: actor is careful, reviewer is Claude Code Haiku 4.5 High, the cost limit is 5 dollars](/shots/tutorials-two-agents-with-fallback-roles.svg)
 
 ## 4. Watch a turn fall back
 

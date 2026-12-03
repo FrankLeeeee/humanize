@@ -11,7 +11,7 @@ contexts:
   page: "Anywhere on the page."
   sidebar splitter: "The splitter `Resize sidebar` holding the focus (Section 3.4.1.9)."
   menu: "A menu or popup of the page open."
-  text box: "A box that sends text: a chat's, a new chat's, a new epic's, and Ai-chan's."
+  text box: "A box that sends text: a chat's, an epic's, the start form's, and Ai-chan's."
   title field: "The field that renames a chat or Ai-chan's conversation."
   question: "A question waiting on a person, holding the focus."
   question choice: "A choice of a question's form holding the focus."
@@ -33,7 +33,7 @@ keys:
   - id: "3.4.3.2"
     context: page
     keys: ["Meta+Shift+o", "Control+Shift+o"]
-    action: "Open a new chat."
+    action: "Open the start form."
   - id: "3.4.3.3"
     context: page
     keys: ["Meta+.", "Control+."]

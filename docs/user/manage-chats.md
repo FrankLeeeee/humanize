@@ -98,10 +98,10 @@ Click **Reset to defaults** to restore all three settings. Pinned rows always ap
 When you group by folder, each folder appears as a heading above its chats and epics. Chats started without a folder appear under **No folder**.
 
 - Click the heading to collapse or expand the group.
-- Click `+` on the heading to start a new chat in that folder.
+- Click `+` on the heading to open the **New session** page on that folder.
 - Right-click the heading to open the folder's menu.
 
-![A folder's menu: New chat here, New epic here, Search here, Copy path, Collapse, Workspace settings, Usage](/shots/user-manage-chats-folder-menu.svg)
+![A folder's menu: New session here, Search here, Copy path, Collapse, Workspace settings, Usage](/shots/user-manage-chats-folder-menu.svg)
 
 If a folder contains no chats and no epics, its menu includes **Forget**, which removes the folder from the list. When you group by date or not at all, folders appear at the bottom under **Folders** with the same menu; click one to start a new chat in it. A folder whose directory was deleted is tagged `missing`: its chats can still be read, but nothing new starts there.
 

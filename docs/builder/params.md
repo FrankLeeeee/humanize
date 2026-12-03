@@ -102,9 +102,9 @@ Unknown keys are rejected. You cannot name a param `budget`; `@flow` raises `Flo
 
 ## In the app
 
-Pick a flow on the **New epic** page. Its params appear under **Parameters**, pre-filled with their defaults.
+Pick a flow from the **Flow** picker on the **New session** page. Its params appear under **Parameters** in the **Flow setup** panel, pre-filled with their defaults.
 
-![The New epic page in Humanize Desktop: polish is picked, its four params appear under Parameters, rounds is set to 9, and starting the epic shows the model's refusal above the task box](/shots/builder-params-app.svg)
+![The New session page in Humanize Desktop: polish is picked, its four params appear under Parameters, rounds is set to 9, and starting the epic shows the model's refusal above the task box](/shots/builder-params-app.svg)
 
 *Picking the flow shows its params. If the model rejects a value when you start the epic, the error appears above the task box and nothing runs.*
 

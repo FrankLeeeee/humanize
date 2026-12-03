@@ -23,7 +23,7 @@ import { choice, menu } from './shell.js'
  * @param {(text: string) => Promise<unknown>} made.submit What sending does; what it throws is said.
  * @param {Node[]} [made.tools] What stands on its bar beside the send button.
  * @param {string} [made.value] What it holds to begin with.
- * @param {boolean} [made.empty] Whether it may be sent empty.
+ * @param {boolean | (() => boolean)} [made.empty] Whether it may be sent empty, or what says so as it is sent.
  * @param {string} [made.busy] What it says over itself while what was sent is being taken.
  * @param {(text: string, caret: number) => Promise<Completing|null>|Completing|null} [made.complete] What the word at the caret could become.
  * @param {{left?: Node[], right?: Node[], add?: true | string[], able?: (key: string) => string} | null} [made.desk]
@@ -91,7 +91,8 @@ export function composer({ placeholder, label, submit, tools = [], value = '', e
       }
       return
     }
-    if ((!empty && !text.value.trim()) || send.disabled) return
+    if (!(typeof empty === 'function' ? empty() : empty) && !text.value.trim()) return
+    if (send.disabled) return
     send.disabled = true
     form.classList.add('busy')
     form.setAttribute('aria-busy', 'true')

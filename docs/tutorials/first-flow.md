@@ -141,14 +141,14 @@ Each name in the file maps to a flag on the command line:
 
 Open Humanize Desktop, or run `hmz web` in your project folder to open the same interface in a browser.
 
-1. Click **New epic** in the sidebar.
-2. Check that **Folder** is your project.
-3. Open the **Flow** menu at the top and pick `@local/polish` under `local`.
-4. Under **Agents**, check the coding agent chosen for `coder`, or open its menu to pick another. Under **Parameters**, set `rounds` to 3.
+1. Click **New session** in the sidebar.
+2. Check that the **Folder** picker under the message box is your project.
+3. Open the **Flow** picker beside it and pick `@local/polish` under `local`. The **Flow setup** panel opens.
+4. In the panel, under **Agents**, check the coding agent chosen for `coder`, or open its menu to pick another. Under **Parameters**, set `rounds` to 3.
 5. Under **Budget**, type 10 in **Time, min**.
 6. Type the task in the box at the bottom and press <kbd>enter</kbd>.
 
-![In the app: New epic, the Flow menu, @local/polish, rounds set to 3, ten minutes, the task, and the epic running to done](/shots/tutorials-first-flow-app.svg)
+![In the app: New session, the Flow menu, @local/polish, rounds set to 3, ten minutes, the task, and the epic running to done](/shots/tutorials-first-flow-app.svg)
 
 `@local/polish` is the full name of the flow. You can also pass `-f @local/polish` on the command line.
 
@@ -161,7 +161,7 @@ Click the session under the agent in the sidebar. Each run is recorded as an epi
 ## What you did
 
 - Wrote a flow in `.hmz/flows/polish.py` with one agent role and one environment.
-- Ran it with `hmz exec` and from **New epic** in the app.
+- Ran it with `hmz exec` and from **New session** in the app.
 - Turned a single turn into a multi-turn loop in one session.
 - Added a param and set it with `-p` and in the form.
 - Inspected the completed epic turn by turn.

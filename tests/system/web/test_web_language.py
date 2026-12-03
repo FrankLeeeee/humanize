@@ -255,11 +255,11 @@ def test_in_chinese_the_daemon_the_env_and_the_runtime_each_have_a_word_of_their
         expect(page.get_by_role("menuitem").first).to_contain_text(words["none"])
         page.keyboard.press("Escape")
 
-        # A new epic: no daemon on its form, in the environment's part or any other.
-        go(page, "/new")
-        expect(page.locator("[data-hmz=setup-environment]")).to_be_visible()
+        # The start form names no daemon, under its box or in the panel of a flow's set-up.
         expect(page.locator("[data-hmz=setup-serving]")).to_have_count(0)
-        expect(page.locator("[data-hmz=options] [data-hmz=daemon]")).to_have_count(0)
+        expect(page.locator("[data-hmz=new-session] [data-hmz=daemon]")).to_have_count(
+            0
+        )
         # It is said where it is picked: at the foot of the sidebar.
         expect(page.locator("[data-hmz=daemon-name]")).to_have_text(words["daemon"])
 

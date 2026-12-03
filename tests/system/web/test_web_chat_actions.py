@@ -311,7 +311,7 @@ def test_a_chat_is_forked_archived_put_back_and_deleted(
             dialog.locator("[data-hmz=delete-confirm]").click()
             page.wait_for_url(re.compile(r".*#/new/chat"))
             expect(dialog).to_have_count(0)
-            expect(page.locator("div[data-hmz=new-chat]")).to_be_visible()
+            expect(page.locator("div[data-hmz=new-session]")).to_be_visible()
             assert [one["id"] for one in _call(page, "chat.list")["chats"]] == [name]
             _sidebar(page, width)
             expect(_rows(page)).to_have_count(1)
@@ -371,7 +371,7 @@ def test_a_chat_is_deleted_between_turns_and_refused_only_while_its_turn_is_open
             assert _call(page, "chat.get", {"chat": name})["slot"]
             _bar_menu(page).get_by_role("menuitem", name="Delete").click()
             dialog.locator("[data-hmz=delete-confirm]").click()
-            expect(page.locator("div[data-hmz=new-chat]")).to_be_visible()
+            expect(page.locator("div[data-hmz=new-session]")).to_be_visible()
             assert _call(page, "chat.list")["chats"] == []
 
 
